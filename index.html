@@ -29,7 +29,7 @@ $("demo").hidden = !API.demo;
 const DONE = "vr-done";
 
 for (const n of N) {
-  const f = el("fieldset"), l = el("legend"); l.append(el("span", "cat", `Kategorija ${N.indexOf(n) + 1}/${N.length}`), el("h2", "", n.pavadinimas)); f.append(l); f.id = "f-" + n.id;
+  const f = el("fieldset"), l = el("legend"); l.append(el("span", "cat", `Nominacija ${N.indexOf(n) + 1}/${N.length}`), el("h2", "", n.pavadinimas)); if (n.aprasymas) l.append(el("span", "mute", n.aprasymas)); f.append(l); f.id = "f-" + n.id;
   for (const k of n.kandidatai) {
     const o = el("label", "opt"), i = el("input"); i.type = "radio"; i.name = n.id; i.value = k.id;
     o.append(i, el("span", "", k.vardas)); f.append(o);
@@ -77,12 +77,16 @@ const thanks = p => finish("Ačiū, balsas gautas", "Tavo pasirinkimai:", p,
 const already = () => finish("Iš šio įrenginio jau balsuota", "Vienas įrenginys gali balsuoti vieną kartą.");
 const closed = () => finish("Balsavimas uždarytas", "Balsai šiuo metu nepriimami.", null, ["Patikrinti dar kartą", reload]);
 
-$("form").onchange = progress;
+let skip = false;
+$("form").onchange = () => { skip = false; $("send").textContent = "Balsuoti"; progress(); };
 $("form").onsubmit = async e => {
   e.preventDefault();
   const p = picks(), miss = N.find(n => !p[n.id]);
-  if (miss) {
-    say(`Dar nepasirinkta: ${miss.pavadinimas}`, true);
+  if (miss && skip && Date.now() - skip < 800) return; // netyčinis dvigubas paspaudimas
+  if (miss && !skip) {
+    const none = !Object.keys(p).length;
+    say(none ? "Pasirink bent vieną" : `Trūksta ${N.filter(n => !p[n.id]).length} iš ${N.length}`, true);
+    if (!none) { skip = Date.now(); $("send").textContent = "Vis tiek balsuoti"; }
     const f = $("f-" + miss.id); f.querySelector("input").focus({ preventScroll: true }); f.scrollIntoView({ block: "center" });
     return;
   }

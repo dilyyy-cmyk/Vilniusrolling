@@ -7,7 +7,7 @@ Kol `config.js` neįrašyti Supabase duomenys, veikia bandomasis režimas: balsa
 
 ## Paleidimas
 
-1. **Kandidatai.** `config.js` faile įrašykite kategorijas ir kandidatus.
+1. **Dalyviai.** `config.js` faile įrašykite session dalyvius. Jie rodomi visose nominacijose.
 2. **Duomenų bazė.** supabase.com sukurkite projektą (geriausia ES regione). SQL Editor lange paleiskite visą `supabase.sql` ir išsisaugokite parodytą rezultatų raktą.
 3. **Sujungimas.** Supabase projekto nustatymuose nukopijuokite Project URL ir viešą (`publishable` arba `anon`) raktą į `config.js`.
 4. **GitHub.** Sukurkite viešą (Public) saugyklą, spauskite *Add file → Upload files* ir įkelkite visus šio aplanko failus bei aplankus.

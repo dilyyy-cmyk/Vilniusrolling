@@ -33,7 +33,7 @@ const ses = { get() { try { return sessionStorage.getItem("vr-key"); } catch { r
 let key = API.demo ? "demo" : ses.get(), open = true, timer, last = "";
 
 const rows = C.nominacijos.map(n => {
-  const box = el("section", "nom"); box.append(el("span", "cat", `Kategorija ${C.nominacijos.indexOf(n) + 1}/${C.nominacijos.length}`), el("h2", "", n.pavadinimas));
+  const box = el("section", "nom"); box.append(el("span", "cat", `Nominacija ${C.nominacijos.indexOf(n) + 1}/${C.nominacijos.length}`), el("h2", "", n.pavadinimas));
   const items = n.kandidatai.map(k => {
     const row = el("div", "row"), lab = el("div", "lab"), num = el("span", "num"), tr = el("div", "track"), fill = el("div", "fill");
     lab.append(el("span", "", k.vardas), num); tr.append(fill); row.append(lab, tr); box.append(row);

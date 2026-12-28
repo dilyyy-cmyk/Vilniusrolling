@@ -1,6 +1,7 @@
 // Ryšys su duomenų baze. Keisti nereikia.
 (function () {
   const C = window.BALSAVIMAS;
+  for (const n of C.nominacijos) n.kandidatai = n.kandidatai || C.dalyviai;
   const base = (C.supabaseUrl || "").trim().replace(/\/+$/, "");
   const key = (C.supabaseKey || "").trim();
   const demo = !base || !key;

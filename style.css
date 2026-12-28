@@ -59,3 +59,4 @@ footer{display:flex;align-items:center;gap:1rem;margin-top:3rem;text-transform:u
 .live form{display:grid;gap:.9rem;justify-items:start;max-width:26rem}
 input[type=password]{font:inherit;width:100%;padding:.8rem 1rem;border-radius:0;border:1px solid var(--ink);background:#000;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
+button{line-height:1.2}legend .mute{display:block;margin-top:.3rem}

@@ -8,30 +8,22 @@ window.BALSAVIMAS = {
   klubas: "Vilnius Rolling",
   renginys: "Lietuvos riedučių apdovanojimai",
   pavadinimas: "Best\nof ‘26",          // \n – nauja eilutė
-  aprasymas: "Kiekvienoje kategorijoje pasirink po vieną. Prisijungti nereikia.",
+  aprasymas: "Kiekvienoje nominacijoje gali skirti 1 balsą. Laimi surinkę daugiausiai.",
 
-  // Pavadinimus keiskite laisvai. Balsavimui prasidėjus NEKEISKITE "id":
-  // pagal juos skaičiuojami balsai.
+  // Session dalyviai – vienas sąrašas visoms nominacijoms.
+  // Naują žmogų galima pridėti ir balsavimo metu: duokite jam NAUJĄ "id".
+  // Balsavimui prasidėjus esamų "id" nekeiskite: pagal juos skaičiuojami balsai.
+  dalyviai: [
+    { id: "d1", vardas: "Dalyvis 1" },
+    { id: "d2", vardas: "Dalyvis 2" },
+    { id: "d3", vardas: "Dalyvis 3" },
+  ],
+
+  // Jei kuriai nominacijai reikia kito sąrašo, pridėkite jai: kandidatai: [ {id, vardas}, ... ]
   nominacijos: [
-    { id: "n1", pavadinimas: "Iš vis nesistengia kiekvieną session", kandidatai: [
-      { id: "k1", vardas: "Kandidatas A" },
-      { id: "k2", vardas: "Kandidatas B" },
-      { id: "k3", vardas: "Kandidatas C" },
-    ]},
-    { id: "n2", pavadinimas: "Galvoja, kad moka triuką, bet iš tikro nelabai", kandidatai: [
-      { id: "k1", vardas: "Kandidatas A" },
-      { id: "k2", vardas: "Kandidatas B" },
-      { id: "k3", vardas: "Kandidatas C" },
-    ]},
-    { id: "n3", pavadinimas: "Trečia kategorija", kandidatai: [
-      { id: "k1", vardas: "Kandidatas A" },
-      { id: "k2", vardas: "Kandidatas B" },
-      { id: "k3", vardas: "Kandidatas C" },
-    ]},
-    { id: "n4", pavadinimas: "Ketvirta kategorija", kandidatai: [
-      { id: "k1", vardas: "Kandidatas A" },
-      { id: "k2", vardas: "Kandidatas B" },
-      { id: "k3", vardas: "Kandidatas C" },
-    ]},
+    { id: "grind",      pavadinimas: "Best Grind",          aprasymas: "Rail / box" },
+    { id: "transition", pavadinimas: "Best Transition",     aprasymas: "Quarteriai, gap, stall, whatever" },
+    { id: "creative",   pavadinimas: "Most Creative Trick" },
+    { id: "bail",       pavadinimas: "Brutal Bail" },
   ],
 };
