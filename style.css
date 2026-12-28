@@ -62,3 +62,7 @@ td.win{font-weight:700}.id{width:6.2rem;padding-right:0}td.id{color:var(--mute)}
 dialog{max-width:32rem;width:calc(100% - 2.2rem);background:#000;color:var(--ink);border:1px solid var(--ink);padding:1.6rem}dialog::backdrop{background:rgb(0 0 0/.75)}
 dialog[open]{display:grid;gap:1.1rem}#derr:empty{display:none}
 @media(max-width:480px){table{font-size:.9rem}th,td{padding-right:.6rem}.id{width:3.9rem;padding-right:0}}
+#clock{margin-top:1.8rem}#until{font-size:1.0625rem}
+.digits{display:flex;gap:1.3rem;margin-top:.6rem;color:var(--sun)}
+.digits b{display:block;font:750 clamp(2.5rem,12vw,4rem)/1 Tight,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.digits span{color:var(--mute);font-size:.9rem}

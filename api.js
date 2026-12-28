@@ -31,6 +31,9 @@
   const demoOpen = () => store.get("vr-demo-closed") !== "1";
 
   window.API = {
+    // "gruodžio 29 d. 21:30" Vilniaus laiku
+    when: iso => new Date(iso).toLocaleDateString("lt-LT", { timeZone: "Europe/Vilnius", month: "long", day: "numeric" })
+      + " " + new Date(iso).toLocaleTimeString("lt-LT", { timeZone: "Europe/Vilnius", hour: "2-digit", minute: "2-digit" }),
     demo, store,
     voter() { let v = store.get("vr-voter"); if (!v) store.set("vr-voter", v = uuid()); return v; },
     state: async () => demo ? { open: demoOpen(), round: +(store.get("vr-demo-round") || 1) } : rpc("voting_state"),

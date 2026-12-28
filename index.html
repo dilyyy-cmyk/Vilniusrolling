@@ -12,13 +12,14 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vilnius Rolling logotipas">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=11">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
 <p class="rail" id="rail" aria-hidden="true"></p>
 <main>
-  <header><img class="logo" src="zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="VRRA"><b>V</b><b>R</b><b>R</b><b>A</b></p><p id="club"></p></div><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p></header>
+  <header><img class="logo" src="zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="VRRA"><b>V</b><b>R</b><b>R</b><b>A</b></p><p id="club"></p></div><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p>
+    <div id="clock" hidden><p id="until"></p><div class="digits" id="digits" role="timer"></div></div></header>
   <p id="loading" class="mute">Kraunama…</p>
   <form id="form" style="max-width:none;display:block" novalidate hidden>
     <div id="noms"></div>
@@ -27,7 +28,7 @@
   <section id="done" class="panel" hidden></section>
   <footer><p id="foot"></p></footer>
 </main>
-<script src="config.js?v=11"></script><script src="api.js?v=11"></script>
+<script src="config.js?v=12"></script><script src="api.js?v=12"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -70,7 +71,7 @@ function sticker() {
 }
 
 function finish(title, text, p, again) {
-  $("loading").hidden = $("form").hidden = true; $("lead").hidden = true; $("title").textContent = title; $("title").className = "";
+  $("loading").hidden = $("form").hidden = true; $("lead").hidden = true; clearInterval(ticking); $("clock").hidden = true; $("title").textContent = title; $("title").className = "";
   const d = $("done"); d.replaceChildren(...(p ? [sticker()] : []), el("p", "", text)); d.hidden = false;
   if (p) {
     const dl = el("dl");
@@ -115,6 +116,26 @@ $("form").onsubmit = async e => {
   } catch { say("Nepavyko išsiųsti. Patikrink ryšį ir bandyk dar kartą.", true); }
   finally { $("send").disabled = false; }
 };
+// Laikmatis eina pagal serverio laiką, todėl neteisingas telefono laikrodis netrukdo
+let ticking;
+function countdown(s) {
+  clearInterval(ticking);
+  if (!s.closes_at) { $("clock").hidden = true; return; }
+  const end = Date.parse(s.closes_at), skew = Date.parse(s.now) - Date.now();
+  $("until").textContent = `Balsuok iki ${API.when(s.closes_at)}`;
+  const draw = () => {
+    const left = Math.max(0, Math.ceil((end - Date.now() - skew) / 1000));
+    const parts = [[Math.floor(left / 86400), "d."], [Math.floor(left / 3600) % 24, "val."], [Math.floor(left / 60) % 60, "min."], [left % 60, "sek."]];
+    if (!parts[0][0]) parts.shift();
+    $("digits").replaceChildren(...parts.map(([n, u]) => { const d = el("div"); d.append(el("b", "", u === "d." ? n : String(n).padStart(2, "0")), el("span", "", u)); return d; }));
+    if (!left) { clearInterval(ticking); expired(); }
+  };
+  $("clock").hidden = false; ticking = setInterval(draw, 500); draw();
+}
+async function expired() { // terminas galėjo būti pratęstas, todėl pasitikslinama
+  try { const s = await API.state(); if (s.open) return countdown(s); } catch {}
+  if (!$("form").hidden) closed();
+}
 (async () => {
   let d = null; try { d = JSON.parse(API.store.get(DONE)); } catch {}
   const voted = () => d.p ? thanks(d.p) : already();
@@ -122,7 +143,7 @@ $("form").onsubmit = async e => {
     const s = await API.state(); round = s.round;
     if (d && d.round === round) return voted();
     if (!s.open) return closed();
-    $("loading").hidden = true; $("form").hidden = false; progress();
+    $("loading").hidden = true; $("form").hidden = false; progress(); countdown(s);
   } catch { if (d) return voted(); finish("Nepavyko prisijungti", "Patikrink interneto ryšį ir bandyk dar kartą.", null, ["Bandyti dar kartą", reload]); }
 })();
 </script>
