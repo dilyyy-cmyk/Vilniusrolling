@@ -2,8 +2,8 @@
 window.BALSAVIMAS = {
   // Supabase: Project Settings -> API. Kol tuščia, veikia bandomasis režimas.
   // Čia dėkite TIK viešą raktą (publishable arba anon). Niekada: secret / service_role.
-  supabaseUrl: "",
-  supabaseKey: "",
+  supabaseUrl: "https://wrxyskigjuvopksbibej.supabase.co",
+  supabaseKey: "sb_publishable_KdKrlbazuOREkK1QTvN9Wg_WunCFBIM",
 
   klubas: "Vilnius Rolling",
   renginys: "Lietuvos riedučių apdovanojimai",
