@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balsavimas</title>
-<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
@@ -18,7 +18,7 @@
   <section id="done" class="panel" hidden></section>
   <footer><p id="foot"></p></footer>
 </main>
-<script src="config.js?v=3"></script><script src="api.js?v=3"></script>
+<script src="config.js?v=4"></script><script src="api.js?v=4"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -26,22 +26,21 @@ document.title = `${C.pavadinimas.replace("\n", " ")} | ${C.klubas}`;
 $("club").textContent = C.renginys; $("foot").textContent = C.klubas;
 $("rail").textContent = C.klubas.replace(/\s/g, ""); $("title").textContent = C.pavadinimas; $("lead").textContent = C.aprasymas;
 $("demo").hidden = !API.demo;
-const DONE = "vr-done";
+const DONE = "vr-done2";
 
 for (const n of N) {
   const f = el("fieldset"), l = el("legend"); l.append(el("span", "cat", `Nominacija ${N.indexOf(n) + 1}/${N.length}`), el("h2", "", n.pavadinimas)); if (n.aprasymas) l.append(el("span", "mute", n.aprasymas)); f.append(l); f.id = "f-" + n.id;
-  for (const k of n.kandidatai) {
-    const o = el("label", "opt"), i = el("input"); i.type = "radio"; i.name = n.id; i.value = k.id;
-    o.append(i, el("span", "", k.vardas)); f.append(o);
-  }
+  const i = el("input", "write"); i.type = "text"; i.name = n.id; i.maxLength = 60; i.placeholder = "Vardas";
+  i.autocomplete = "off"; i.spellcheck = false; i.enterKeyHint = "next"; i.setAttribute("aria-label", `${n.pavadinimas}: laimėtojas`);
+  f.append(i);
   $("noms").append(f);
 }
-const picks = () => Object.fromEntries(new FormData($("form")));
+const picks = () => Object.fromEntries([...new FormData($("form"))].map(([k, v]) => [k, v.replace(/\s+/g, " ").trim()]).filter(e => e[1]));
 const say = (t, bad) => { $("status").textContent = t; $("status").className = bad ? "err" : ""; };
 const progress = () => {
   const p = picks();
   $("dots").replaceChildren(...N.map(n => el("i", p[n.id] ? "on" : "")));
-  say(`Pasirinkta ${Object.keys(p).length} iš ${N.length}`);
+  say(`Įrašyta ${Object.keys(p).length} iš ${N.length}`);
 };
 const NS = "http://www.w3.org/2000/svg";
 function sticker() {
@@ -64,28 +63,34 @@ function finish(title, text, p, again) {
   const d = $("done"); d.replaceChildren(...(p ? [sticker()] : []), el("p", "", text)); d.hidden = false;
   if (p) {
     const dl = el("dl");
-    for (const n of N) { const k = n.kandidatai.find(k => k.id === p[n.id]); if (!k) continue;
-      const r = el("div"); r.append(el("dt", "", n.pavadinimas), el("dd", "", k.vardas)); dl.append(r); }
+    for (const n of N) { if (!p[n.id]) continue;
+      const r = el("div"); r.append(el("dt", "", n.pavadinimas), el("dd", "", p[n.id])); dl.append(r); }
     d.append(dl);
   }
   if (again) { const b = el("button", "quiet", again[0]); b.onclick = again[1]; d.append(b); }
   scrollTo(0, 0); $("title").focus({ preventScroll: true });
 }
 const reload = () => location.reload();
-const thanks = p => finish("Ačiū, balsas gautas", "Tavo pasirinkimai:", p,
+const thanks = p => finish("Ačiū, balsas gautas", "Tavo balsai:", p,
   API.demo && ["Balsuoti dar kartą (bandymui)", () => { API.store.del(DONE); reload(); }]);
 const already = () => finish("Iš šio įrenginio jau balsuota", "Vienas įrenginys gali balsuoti vieną kartą.");
 const closed = () => finish("Balsavimas uždarytas", "Balsai šiuo metu nepriimami.", null, ["Patikrinti dar kartą", reload]);
 
 let skip = false;
-$("form").onchange = () => { skip = false; $("send").textContent = "Balsuoti"; progress(); };
+// "Enter" telefone perkelia į kitą laukelį, o ne siunčia balsą
+$("form").onkeydown = e => {
+  if (e.key !== "Enter" || e.target.type !== "text") return;
+  e.preventDefault(); const all = [...document.querySelectorAll(".write")];
+  (all[all.indexOf(e.target) + 1] || $("send")).focus();
+};
+$("form").oninput = () => { skip = false; $("send").textContent = "Balsuoti"; progress(); };
 $("form").onsubmit = async e => {
   e.preventDefault();
   const p = picks(), miss = N.find(n => !p[n.id]);
   if (miss && skip && Date.now() - skip < 800) return; // netyčinis dvigubas paspaudimas
   if (miss && !skip) {
     const none = !Object.keys(p).length;
-    say(none ? "Pasirink bent vieną" : `Trūksta ${N.filter(n => !p[n.id]).length} iš ${N.length}`, true);
+    say(none ? "Įrašyk bent vieną" : `Trūksta ${N.filter(n => !p[n.id]).length} iš ${N.length}`, true);
     if (!none) { skip = Date.now(); $("send").textContent = "Vis tiek balsuoti"; }
     const f = $("f-" + miss.id); f.querySelector("input").focus({ preventScroll: true }); f.scrollIntoView({ block: "center" });
     return;

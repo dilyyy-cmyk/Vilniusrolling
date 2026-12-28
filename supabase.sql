@@ -34,7 +34,8 @@ begin
     raise exception 'bad_ballot';
   end if;
   if not exists (select 1 from jsonb_each(p_picks))
-     or exists (select 1 from jsonb_each(p_picks) e where jsonb_typeof(e.value) <> 'string') then
+     or exists (select 1 from jsonb_each(p_picks) e where jsonb_typeof(e.value) <> 'string'
+       or length(e.value #>> '{}') > 100 or btrim(e.value #>> '{}') = '') then
     raise exception 'bad_ballot';
   end if;
   insert into public.vr_ballots (voter, picks) values (p_voter, p_picks)
@@ -52,14 +53,9 @@ begin
   return jsonb_build_object(
     'open', s.is_open,
     'ballots', (select count(*) from public.vr_ballots),
-    'votes', coalesce((
-      select jsonb_object_agg(x.nom, x.counts) from (
-        select t.nom, jsonb_object_agg(t.cand, t.c) as counts from (
-          select e.key as nom, e.value as cand, count(*) as c
-          from public.vr_ballots b, jsonb_each_text(b.picks) e
-          group by e.key, e.value
-        ) t group by t.nom
-      ) x), '{}'::jsonb));
+    'rows', coalesce((
+      select jsonb_agg(jsonb_build_array(e.key, e.value) order by b.created_at)
+      from public.vr_ballots b, jsonb_each_text(b.picks) e), '[]'::jsonb));
 end $$;
 
 create or replace function public.set_voting(p_key text, p_open boolean) returns void

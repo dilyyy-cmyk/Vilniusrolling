@@ -1,13 +1,13 @@
 # Vilnius Rolling balsavimas
 
 - `/` – balsavimas be prisijungimo
-- `/rezultatai/` – gyvi rezultatai (reikia rakto)
+- `/rezultatai/` – gyva balsų lentelė su kopijavimo mygtuku (reikia rakto)
 
 Kol `config.js` neįrašyti Supabase duomenys, veikia bandomasis režimas: balsai lieka tik jūsų naršyklėje.
 
 ## Paleidimas
 
-1. **Dalyviai.** `config.js` faile įrašykite session dalyvius. Jie rodomi visose nominacijose.
+1. **Nominacijos.** Jų pavadinimai yra `config.js` faile. Laimėtojus balsuotojai įrašo patys.
 2. **Duomenų bazė.** supabase.com sukurkite projektą (geriausia ES regione). SQL Editor lange paleiskite visą `supabase.sql` ir išsisaugokite parodytą rezultatų raktą.
 3. **Sujungimas.** Supabase projekto nustatymuose nukopijuokite Project URL ir viešą (`publishable` arba `anon`) raktą į `config.js`.
 4. **GitHub.** Sukurkite viešą (Public) saugyklą, spauskite *Add file → Upload files* ir įkelkite visus šio aplanko failus bei aplankus.

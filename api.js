@@ -1,7 +1,6 @@
 // Ryšys su duomenų baze. Keisti nereikia.
 (function () {
   const C = window.BALSAVIMAS;
-  for (const n of C.nominacijos) n.kandidatai = n.kandidatai || C.dalyviai;
   const base = (C.supabaseUrl || "").trim().replace(/\/+$/, "");
   const key = (C.supabaseKey || "").trim();
   const demo = !base || !key;
@@ -28,7 +27,7 @@
     const h = [...b].map(x => x.toString(16).padStart(2, "0")).join("");
     return h.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
   };
-  const demoBallots = () => JSON.parse(store.get("vr-demo") || "[]");
+  const demoBallots = () => JSON.parse(store.get("vr-demo2") || "[]");
   const demoOpen = () => store.get("vr-demo-closed") !== "1";
 
   window.API = {
@@ -39,16 +38,13 @@
     async vote(picks) {
       if (!demo) return rpc("cast_ballot", { p_voter: this.voter(), p_picks: picks });
       if (!demoOpen()) return "closed";
-      store.set("vr-demo", JSON.stringify([...demoBallots(), picks]));
+      store.set("vr-demo2", JSON.stringify([...demoBallots(), picks]));
       return "ok";
     },
     async results(k) {
       if (!demo) return rpc("get_results", { p_key: k });
-      const votes = {}, all = demoBallots();
-      for (const b of all) for (const [n, c] of Object.entries(b)) {
-        votes[n] = votes[n] || {}; votes[n][c] = (votes[n][c] || 0) + 1;
-      }
-      return { open: demoOpen(), ballots: all.length, votes };
+      const all = demoBallots();
+      return { open: demoOpen(), ballots: all.length, rows: all.flatMap(b => Object.entries(b)) };
     },
     async setOpen(k, open) {
       if (!demo) return rpc("set_voting", { p_key: k, p_open: open });

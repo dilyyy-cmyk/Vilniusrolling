@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Rezultatai</title>
-<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=3">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=4">
 </head>
 <body class="live">
 <p class="demo" id="demo" hidden>Bandomasis režimas: rodomi tik šios naršyklės balsai.</p>
@@ -17,11 +17,13 @@
   <section id="view" hidden>
     <div class="top"><div><img class="logo" src="../zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
       <div><p class="total" id="total">0</p><p class="mute">balsavo</p></div></div>
-    <div class="grid" id="grid"></div>
+    <div class="copybar"><button id="copy">Kopijuoti lentelę</button><p id="copied" role="status"></p></div>
+    <table><thead><tr><th>Nominacija</th><th>Laimėtojas</th></tr></thead><tbody id="rows"></tbody></table>
+    <p id="empty" class="mute">Balsų dar nėra. Nauji atsiras čia patys.</p>
     <div class="foot"><p id="upd" class="mute" role="status"></p><button class="quiet" id="toggle"></button></div>
   </section>
 </main>
-<script src="../config.js?v=3"></script><script src="../api.js?v=3"></script>
+<script src="../config.js?v=4"></script><script src="../api.js?v=4"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -32,28 +34,23 @@ const ses = { get() { try { return sessionStorage.getItem("vr-key"); } catch { r
   set(v) { try { v ? sessionStorage.setItem("vr-key", v) : sessionStorage.removeItem("vr-key"); } catch {} } };
 let key = API.demo ? "demo" : ses.get(), open = true, timer, last = "";
 
-const rows = C.nominacijos.map(n => {
-  const box = el("section", "nom"); box.append(el("span", "cat", `Nominacija ${C.nominacijos.indexOf(n) + 1}/${C.nominacijos.length}`), el("h2", "", n.pavadinimas));
-  const items = n.kandidatai.map(k => {
-    const row = el("div", "row"), lab = el("div", "lab"), num = el("span", "num"), tr = el("div", "track"), fill = el("div", "fill");
-    lab.append(el("span", "", k.vardas), num); tr.append(fill); row.append(lab, tr); box.append(row);
-    return { id: k.id, row, num, fill };
-  });
-  $("grid").append(box); return { id: n.id, items };
-});
+const order = C.nominacijos.map(n => n.id), clean = s => String(s).replace(/\s+/g, " ").trim();
+let table = [], shown = "";
 function draw(d) {
   open = d.open; $("total").textContent = d.ballots;
   $("state").textContent = open ? "Balsavimas vyksta" : "Balsavimas uždarytas";
   $("toggle").textContent = open ? "Uždaryti balsavimą" : "Atidaryti balsavimą";
-  for (const n of rows) {
-    const v = d.votes[n.id] || {}, c = n.items.map(i => v[i.id] || 0), sum = c.reduce((a, b) => a + b, 0), max = Math.max(...c);
-    n.items.forEach((i, x) => {
-      const pct = sum ? c[x] / sum * 100 : 0;
-      i.num.textContent = `${c[x]} (${Math.round(pct)} %)`; i.fill.style.width = pct + "%";
-      i.row.classList.toggle("lead", max > 0 && c[x] === max);
-      i.row.style.order = 1 + c.filter((o, y) => o > c[x] || (o === c[x] && y < x)).length;
-    });
+  table = d.rows.filter(r => order.includes(r[0]))
+    .sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
+    .map(([n, w]) => [C.nominacijos[order.indexOf(n)].pavadinimas, clean(w)]);
+  const sig = JSON.stringify(table);
+  if (sig !== shown) { // perpiešiama tik atsiradus naujų balsų
+    shown = sig;
+    $("rows").replaceChildren(...table.map((r, i) => {
+      const tr = el("tr", i && table[i - 1][0] !== r[0] ? "first" : ""); tr.append(el("td", "", r[0]), el("td", "", r[1])); return tr;
+    }));
   }
+  $("empty").hidden = table.length > 0; $("copy").disabled = !table.length;
   last = new Date().toLocaleTimeString("lt-LT");
   $("upd").textContent = `Atsinaujina kas 3 sek. Paskutinį kartą: ${last}`; $("upd").className = "mute";
   $("login").hidden = true; $("view").hidden = false;
@@ -71,6 +68,17 @@ async function tick() {
   clearTimeout(timer); timer = setTimeout(tick, 3000);
 }
 $("form").onsubmit = e => { e.preventDefault(); key = $("key").value.trim(); if (key) tick(); };
+$("copy").onclick = async () => {
+  const txt = [["Nominacija", "Laimėtojas"], ...table].map(r => r.join("\t")).join("\n"), n = table.length;
+  let ok = true;
+  try { await navigator.clipboard.writeText(txt); }
+  catch {
+    const a = el("textarea"); a.value = txt; document.body.append(a); a.select();
+    ok = document.execCommand("copy"); a.remove();
+  }
+  $("copied").textContent = ok ? `Nukopijuota eilučių: ${n}` : "Nepavyko nukopijuoti. Pažymėkite lentelę ranka.";
+  $("copied").className = ok ? "" : "err";
+};
 $("toggle").onclick = async () => {
   if (open && !confirm("Uždaryti balsavimą? Vėliau galėsite vėl atidaryti.")) return;
   $("toggle").disabled = true;

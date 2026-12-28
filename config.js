@@ -8,18 +8,9 @@ window.BALSAVIMAS = {
   klubas: "Vilnius Rolling",
   renginys: "Lietuvos riedučių apdovanojimai",
   pavadinimas: "Best\nof ‘26",          // \n – nauja eilutė
-  aprasymas: "Kiekvienoje nominacijoje gali skirti 1 balsą. Laimi surinkę daugiausiai.",
+  aprasymas: "Įrašyk savo laimėtoją kiekvienoje nominacijoje. Vienai nominacijai – 1 balsas.",
 
-  // Session dalyviai – vienas sąrašas visoms nominacijoms.
-  // Naują žmogų galima pridėti ir balsavimo metu: duokite jam NAUJĄ "id".
-  // Balsavimui prasidėjus esamų "id" nekeiskite: pagal juos skaičiuojami balsai.
-  dalyviai: [
-    { id: "d1", vardas: "Dalyvis 1" },
-    { id: "d2", vardas: "Dalyvis 2" },
-    { id: "d3", vardas: "Dalyvis 3" },
-  ],
-
-  // Jei kuriai nominacijai reikia kito sąrašo, pridėkite jai: kandidatai: [ {id, vardas}, ... ]
+  // Balsavimui prasidėjus "id" nekeiskite: pagal juos atpažįstami balsai.
   nominacijos: [
     { id: "grind",      pavadinimas: "Best Grind",          aprasymas: "Rail / box" },
     { id: "transition", pavadinimas: "Best Transition",     aprasymas: "Quarteriai, gap, stall, whatever" },
