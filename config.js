@@ -6,28 +6,29 @@ window.BALSAVIMAS = {
   supabaseKey: "",
 
   klubas: "Vilnius Rolling",
-  pavadinimas: "Balsuok už nominantus",
-  aprasymas: "Kiekvienoje nominacijoje pasirink po vieną. Prisijungti nereikia.",
+  renginys: "Lietuvos riedučių apdovanojimai",
+  pavadinimas: "Best\nof ‘26",          // \n – nauja eilutė
+  aprasymas: "Kiekvienoje kategorijoje pasirink po vieną. Prisijungti nereikia.",
 
   // Pavadinimus keiskite laisvai. Balsavimui prasidėjus NEKEISKITE "id":
   // pagal juos skaičiuojami balsai.
   nominacijos: [
-    { id: "n1", pavadinimas: "Nominacija 1", kandidatai: [
+    { id: "n1", pavadinimas: "Iš vis nesistengia kiekvieną session", kandidatai: [
       { id: "k1", vardas: "Kandidatas A" },
       { id: "k2", vardas: "Kandidatas B" },
       { id: "k3", vardas: "Kandidatas C" },
     ]},
-    { id: "n2", pavadinimas: "Nominacija 2", kandidatai: [
+    { id: "n2", pavadinimas: "Galvoja, kad moka triuką, bet iš tikro nelabai", kandidatai: [
       { id: "k1", vardas: "Kandidatas A" },
       { id: "k2", vardas: "Kandidatas B" },
       { id: "k3", vardas: "Kandidatas C" },
     ]},
-    { id: "n3", pavadinimas: "Nominacija 3", kandidatai: [
+    { id: "n3", pavadinimas: "Trečia kategorija", kandidatai: [
       { id: "k1", vardas: "Kandidatas A" },
       { id: "k2", vardas: "Kandidatas B" },
       { id: "k3", vardas: "Kandidatas C" },
     ]},
-    { id: "n4", pavadinimas: "Nominacija 4", kandidatai: [
+    { id: "n4", pavadinimas: "Ketvirta kategorija", kandidatai: [
       { id: "k1", vardas: "Kandidatas A" },
       { id: "k2", vardas: "Kandidatas B" },
       { id: "k3", vardas: "Kandidatas C" },

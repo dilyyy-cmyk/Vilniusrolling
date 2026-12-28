@@ -9,16 +9,16 @@
 <p class="demo" id="demo" hidden>Bandomasis režimas: rodomi tik šios naršyklės balsai.</p>
 <main>
   <section id="login" hidden>
-    <header><p class="club" data-club></p><h1>Rezultatai</h1></header>
+    <header><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1></header>
     <form id="form"><label for="key">Rezultatų raktas</label>
       <input id="key" type="password" autocomplete="current-password" required>
       <p class="err" id="lerr" role="alert"></p><button>Rodyti rezultatus</button></form>
   </section>
   <section id="view" hidden>
-    <div class="top"><div><p class="club" data-club></p><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
+    <div class="top"><div><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
       <div><p class="total" id="total">0</p><p class="mute">balsavo</p></div></div>
     <div class="grid" id="grid"></div>
-    <div class="foot"><p id="upd" class="mute" role="status"></p><button class="quiet" id="toggle"></button></div>
+    <div class="foot"><p id="upd" class="mute" role="status"></p><img src="../zenklas.png" alt="" width="72"><button class="quiet" id="toggle"></button></div>
   </section>
 </main>
 <script src="../config.js"></script><script src="../api.js"></script>
@@ -26,14 +26,14 @@
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 document.title = `Rezultatai | ${C.klubas}`;
-document.querySelectorAll("[data-club]").forEach(e => e.textContent = C.klubas);
+document.querySelectorAll("[data-club]").forEach(e => e.textContent = C.renginys);
 $("demo").hidden = !API.demo;
 const ses = { get() { try { return sessionStorage.getItem("vr-key"); } catch { return null; } },
   set(v) { try { v ? sessionStorage.setItem("vr-key", v) : sessionStorage.removeItem("vr-key"); } catch {} } };
 let key = API.demo ? "demo" : ses.get(), open = true, timer, last = "";
 
 const rows = C.nominacijos.map(n => {
-  const box = el("section", "nom"); box.append(el("h2", "", n.pavadinimas));
+  const box = el("section", "nom"); box.append(el("span", "cat", `Kategorija ${C.nominacijos.indexOf(n) + 1}/${C.nominacijos.length}`), el("h2", "", n.pavadinimas));
   const items = n.kandidatai.map(k => {
     const row = el("div", "row"), lab = el("div", "lab"), num = el("span", "num"), tr = el("div", "track"), fill = el("div", "fill");
     lab.append(el("span", "", k.vardas), num); tr.append(fill); row.append(lab, tr); box.append(row);

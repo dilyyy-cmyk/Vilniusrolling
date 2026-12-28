@@ -7,26 +7,29 @@
 </head>
 <body>
 <p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
+<p class="rail" id="rail" aria-hidden="true"></p>
 <main>
-  <header><p class="club" id="club"></p><h1 id="title" tabindex="-1"></h1><p class="mute" id="lead"></p></header>
+  <header><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p id="club"></p></div><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p></header>
   <p id="loading" class="mute">Kraunama…</p>
   <form id="form" style="max-width:none;display:block" novalidate hidden>
     <div id="noms"></div>
-    <div class="bar"><div><p id="status" role="status"></p><button id="send">Balsuoti</button></div></div>
+    <div class="bar"><div><div class="prog"><p class="dots" id="dots" aria-hidden="true"></p><p id="status" role="status"></p></div><button id="send">Balsuoti</button></div></div>
   </form>
   <section id="done" class="panel" hidden></section>
+  <footer><img src="zenklas.png" alt="" width="96"><p id="foot"></p></footer>
 </main>
 <script src="config.js"></script><script src="api.js"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-document.title = `${C.pavadinimas} | ${C.klubas}`;
-$("club").textContent = C.klubas; $("title").textContent = C.pavadinimas; $("lead").textContent = C.aprasymas;
+document.title = `${C.pavadinimas.replace("\n", " ")} | ${C.klubas}`;
+$("club").textContent = C.renginys; $("foot").textContent = C.klubas;
+$("rail").textContent = C.klubas.replace(/\s/g, ""); $("title").textContent = C.pavadinimas; $("lead").textContent = C.aprasymas;
 $("demo").hidden = !API.demo;
 const DONE = "vr-done";
 
 for (const n of N) {
-  const f = el("fieldset"), l = el("legend"); l.append(el("h2", "", n.pavadinimas)); f.append(l); f.id = "f-" + n.id;
+  const f = el("fieldset"), l = el("legend"); l.append(el("span", "cat", `Kategorija ${N.indexOf(n) + 1}/${N.length}`), el("h2", "", n.pavadinimas)); f.append(l); f.id = "f-" + n.id;
   for (const k of n.kandidatai) {
     const o = el("label", "opt"), i = el("input"); i.type = "radio"; i.name = n.id; i.value = k.id;
     o.append(i, el("span", "", k.vardas)); f.append(o);
@@ -35,11 +38,30 @@ for (const n of N) {
 }
 const picks = () => Object.fromEntries(new FormData($("form")));
 const say = (t, bad) => { $("status").textContent = t; $("status").className = bad ? "err" : ""; };
-const progress = () => say(`Pasirinkta ${Object.keys(picks()).length} iš ${N.length}`);
+const progress = () => {
+  const p = picks();
+  $("dots").replaceChildren(...N.map(n => el("i", p[n.id] ? "on" : "")));
+  say(`Pasirinkta ${Object.keys(p).length} iš ${N.length}`);
+};
+const NS = "http://www.w3.org/2000/svg";
+function sticker() {
+  const s = document.createElementNS(NS, "svg"), add = (t, a, txt) => { const e = document.createElementNS(NS, t);
+    for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; s.append(e); return e; };
+  s.setAttribute("viewBox", "0 0 400 400"); s.setAttribute("class", "sticker"); s.setAttribute("aria-hidden", "true");
+  add("circle", { cx: 200, cy: 200, r: 200, fill: "#fbd748" });
+  add("path", { id: "ring", d: "M200 42a158 158 0 1 1 0 316a158 158 0 1 1 0-316", fill: "none" });
+  const t = add("text", { class: "ring" }), tp = document.createElementNS(NS, "textPath");
+  tp.setAttribute("href", "#ring"); tp.setAttribute("startOffset", "110"); tp.setAttribute("textLength", "772");
+  tp.textContent = C.renginys.toUpperCase(); t.append(tp);
+  [..."LRA"].forEach((c, i) => { add("circle", { cx: 168 + i * 32, cy: 58, r: 17 }); add("text", { x: 168 + i * 32, y: 65, class: "l" }, c); });
+  C.pavadinimas.toUpperCase().split("\n").forEach((c, i) => add("text", { x: 200, y: 188 + i * 70, class: "b" }, c));
+  add("text", { x: 200, y: 294, class: "m" }, "BALSAS GAUTAS");
+  return s;
+}
 
 function finish(title, text, p, again) {
-  $("loading").hidden = $("form").hidden = true; $("lead").hidden = true; $("title").textContent = title;
-  const d = $("done"); d.replaceChildren(el("p", "", text)); d.hidden = false;
+  $("loading").hidden = $("form").hidden = true; $("lead").hidden = true; $("title").textContent = title; $("title").className = "";
+  const d = $("done"); d.replaceChildren(...(p ? [sticker()] : []), el("p", "", text)); d.hidden = false;
   if (p) {
     const dl = el("dl");
     for (const n of N) { const k = n.kandidatai.find(k => k.id === p[n.id]); if (!k) continue;
