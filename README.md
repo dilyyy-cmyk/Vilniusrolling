@@ -18,8 +18,7 @@ Rezultatų rakto ir Supabase `secret` / `service_role` rakto į GitHub nekelkite
 ## Prieš tikrą balsavimą
 
 - Nemokamas Supabase projektas užmiega po savaitės be veiklos. Prieš renginį patikrinkite, ar jis įjungtas.
-- Ištrinkite bandomuosius balsus (SQL Editor): `truncate public.vr_ballots;`
-  Telefonai, iš kurių jau bandėte, prisimins, kad balsavo: išvalykite juose svetainės duomenis.
+- Rezultatų puslapio apačioje spauskite „Ištrinti visus balsus“. Po to ir bandę telefonai galės balsuoti iš naujo.
 - Balsavimui prasidėjus nekeiskite `id` reikšmių `config.js`.
 
 Pamiršote rezultatų raktą: `select results_key from public.vr_settings;`

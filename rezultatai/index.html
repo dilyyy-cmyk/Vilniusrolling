@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Rezultatai</title>
-<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=6">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=8">
 </head>
 <body class="live">
 <p class="demo" id="demo" hidden>Bandomasis režimas: rodomi tik šios naršyklės balsai.</p>
@@ -20,10 +20,16 @@
     <div class="copybar"><button id="copy">Kopijuoti lentelę</button><p id="copied" role="status"></p></div>
     <table><thead><tr><th>Nominacija</th><th>Laimėtojas</th></tr></thead><tbody id="rows"></tbody></table>
     <p id="empty" class="mute">Balsų dar nėra. Nauji atsiras čia patys.</p>
-    <div class="foot"><p id="upd" class="mute" role="status"></p><button class="quiet" id="toggle"></button></div>
+    <div class="foot"><p id="upd" class="mute" role="status"></p><div class="acts"><button class="quiet" id="toggle"></button><button class="quiet danger" id="clear">Ištrinti visus balsus</button></div></div>
   </section>
+  <dialog id="dlg" aria-labelledby="dt">
+    <h2 id="dt">Ar tikrai ištrinti visus balsus?</h2>
+    <p id="dtxt"></p>
+    <p class="err" id="derr" role="alert"></p>
+    <div class="acts"><button id="no" autofocus>Atšaukti</button><button class="quiet danger" id="yes">Taip, ištrinti</button></div>
+  </dialog>
 </main>
-<script src="../config.js?v=6"></script><script src="../api.js?v=6"></script>
+<script src="../config.js?v=8"></script><script src="../api.js?v=8"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -50,7 +56,7 @@ function draw(d) {
       const tr = el("tr", i && table[i - 1][0] !== r[0] ? "first" : ""); tr.append(el("td", "", r[0]), el("td", "", r[1])); return tr;
     }));
   }
-  $("empty").hidden = table.length > 0; $("copy").disabled = !table.length;
+  $("empty").hidden = table.length > 0; $("copy").disabled = !table.length; $("clear").hidden = !d.ballots;
   last = new Date().toLocaleTimeString("lt-LT");
   $("upd").textContent = `Atsinaujina kas 3 sek. Paskutinį kartą: ${last}`; $("upd").className = "mute";
   $("login").hidden = true; $("view").hidden = false;
@@ -84,6 +90,17 @@ $("toggle").onclick = async () => {
   $("toggle").disabled = true;
   try { await API.setOpen(key, !open); await tick(); } catch { alert("Nepavyko pakeisti. Bandykite dar kartą."); }
   $("toggle").disabled = false;
+};
+$("clear").onclick = () => {
+  $("dtxt").textContent = `Bus ištrinti visi balsai: balsavo ${$("total").textContent}, eilučių lentelėje ${table.length}. Atkurti nebus galima. Po to visi galės balsuoti iš naujo.`;
+  $("derr").textContent = ""; $("dlg").showModal();
+};
+$("no").onclick = () => $("dlg").close();
+$("yes").onclick = async () => {
+  $("yes").disabled = true;
+  try { await API.clear(key); $("dlg").close(); $("copied").textContent = "Balsai ištrinti"; $("copied").className = ""; await tick(); }
+  catch { $("derr").textContent = "Nepavyko ištrinti. Bandykite dar kartą."; }
+  $("yes").disabled = false;
 };
 key ? tick() : login();
 </script>

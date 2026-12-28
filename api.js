@@ -33,7 +33,7 @@
   window.API = {
     demo, store,
     voter() { let v = store.get("vr-voter"); if (!v) store.set("vr-voter", v = uuid()); return v; },
-    isOpen: async () => demo ? demoOpen() : rpc("voting_open"),
+    state: async () => demo ? { open: demoOpen(), round: +(store.get("vr-demo-round") || 1) } : rpc("voting_state"),
     // grąžina "ok", "already" arba "closed"
     async vote(picks) {
       if (!demo) return rpc("cast_ballot", { p_voter: this.voter(), p_picks: picks });
@@ -45,6 +45,10 @@
       if (!demo) return rpc("get_results", { p_key: k });
       const all = demoBallots();
       return { open: demoOpen(), ballots: all.length, rows: all.flatMap(b => Object.entries(b)) };
+    },
+    async clear(k) {
+      if (!demo) return rpc("clear_votes", { p_key: k });
+      store.del("vr-demo2"); store.set("vr-demo-round", String(+(store.get("vr-demo-round") || 1) + 1));
     },
     async setOpen(k, open) {
       if (!demo) return rpc("set_voting", { p_key: k, p_open: open });

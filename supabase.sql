@@ -72,4 +72,27 @@ revoke all on function public.voting_open(), public.cast_ballot(uuid, jsonb),
 grant execute on function public.voting_open(), public.cast_ballot(uuid, jsonb),
   public.get_results(text), public.set_voting(text, boolean) to anon, authenticated;
 
+-- Balsavimo ratas: išvalius balsus padidėja, todėl telefonai vėl gali balsuoti.
+alter table public.vr_settings add column if not exists round int not null default 1;
+
+create or replace function public.voting_state() returns jsonb
+language sql stable security definer set search_path = '' as
+$$ select jsonb_build_object('open', is_open, 'round', round) from public.vr_settings $$;
+
+create or replace function public.clear_votes(p_key text) returns int
+language plpgsql security definer set search_path = '' as $$
+declare n int;
+begin
+  if p_key is distinct from (select results_key from public.vr_settings) then
+    raise exception 'bad_key';
+  end if;
+  delete from public.vr_ballots where voter is not null;
+  get diagnostics n = row_count;
+  update public.vr_settings set round = round + 1 where id;
+  return n;
+end $$;
+
+revoke all on function public.voting_state(), public.clear_votes(text) from public;
+grant execute on function public.voting_state(), public.clear_votes(text) to anon, authenticated;
+
 select results_key as "REZULTATŲ RAKTAS" from public.vr_settings;
