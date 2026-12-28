@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Rezultatai</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../style.css">
+</head>
+<body class="live">
+<p class="demo" id="demo" hidden>Bandomasis režimas: rodomi tik šios naršyklės balsai.</p>
+<main>
+  <section id="login" hidden>
+    <header><p class="club" data-club></p><h1>Rezultatai</h1></header>
+    <form id="form"><label for="key">Rezultatų raktas</label>
+      <input id="key" type="password" autocomplete="current-password" required>
+      <p class="err" id="lerr" role="alert"></p><button>Rodyti rezultatus</button></form>
+  </section>
+  <section id="view" hidden>
+    <div class="top"><div><p class="club" data-club></p><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
+      <div><p class="total" id="total">0</p><p class="mute">balsavo</p></div></div>
+    <div class="grid" id="grid"></div>
+    <div class="foot"><p id="upd" class="mute" role="status"></p><button class="quiet" id="toggle"></button></div>
+  </section>
+</main>
+<script src="../config.js"></script><script src="../api.js"></script>
+<script>
+const C = window.BALSAVIMAS, $ = id => document.getElementById(id);
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+document.title = `Rezultatai | ${C.klubas}`;
+document.querySelectorAll("[data-club]").forEach(e => e.textContent = C.klubas);
+$("demo").hidden = !API.demo;
+const ses = { get() { try { return sessionStorage.getItem("vr-key"); } catch { return null; } },
+  set(v) { try { v ? sessionStorage.setItem("vr-key", v) : sessionStorage.removeItem("vr-key"); } catch {} } };
+let key = API.demo ? "demo" : ses.get(), open = true, timer, last = "";
+
+const rows = C.nominacijos.map(n => {
+  const box = el("section", "nom"); box.append(el("h2", "", n.pavadinimas));
+  const items = n.kandidatai.map(k => {
+    const row = el("div", "row"), lab = el("div", "lab"), num = el("span", "num"), tr = el("div", "track"), fill = el("div", "fill");
+    lab.append(el("span", "", k.vardas), num); tr.append(fill); row.append(lab, tr); box.append(row);
+    return { id: k.id, row, num, fill };
+  });
+  $("grid").append(box); return { id: n.id, items };
+});
+function draw(d) {
+  open = d.open; $("total").textContent = d.ballots;
+  $("state").textContent = open ? "Balsavimas vyksta" : "Balsavimas uždarytas";
+  $("toggle").textContent = open ? "Uždaryti balsavimą" : "Atidaryti balsavimą";
+  for (const n of rows) {
+    const v = d.votes[n.id] || {}, c = n.items.map(i => v[i.id] || 0), sum = c.reduce((a, b) => a + b, 0), max = Math.max(...c);
+    n.items.forEach((i, x) => {
+      const pct = sum ? c[x] / sum * 100 : 0;
+      i.num.textContent = `${c[x]} (${Math.round(pct)} %)`; i.fill.style.width = pct + "%";
+      i.row.classList.toggle("lead", max > 0 && c[x] === max);
+      i.row.style.order = 1 + c.filter((o, y) => o > c[x] || (o === c[x] && y < x)).length;
+    });
+  }
+  last = new Date().toLocaleTimeString("lt-LT");
+  $("upd").textContent = `Atsinaujina kas 3 sek. Paskutinį kartą: ${last}`; $("upd").className = "mute";
+  $("login").hidden = true; $("view").hidden = false;
+}
+function login(msg) { clearTimeout(timer); key = null; ses.set(""); $("view").hidden = true; $("login").hidden = false; $("lerr").textContent = msg || ""; $("key").focus(); }
+async function tick() {
+  clearTimeout(timer);
+  const k = key;
+  try { const d = await API.results(k); if (k !== key) return; draw(d); ses.set(k); }
+  catch (e) {
+    if (e.message === "bad_key") return login("Raktas neteisingas.");
+    if ($("view").hidden) return login("Nepavyko prisijungti. Bandykite dar kartą.");
+    $("upd").textContent = `Nėra ryšio. Rodomi ${last} duomenys, bandoma jungtis iš naujo.`; $("upd").className = "err";
+  }
+  clearTimeout(timer); timer = setTimeout(tick, 3000);
+}
+$("form").onsubmit = e => { e.preventDefault(); key = $("key").value.trim(); if (key) tick(); };
+$("toggle").onclick = async () => {
+  if (open && !confirm("Uždaryti balsavimą? Vėliau galėsite vėl atidaryti.")) return;
+  $("toggle").disabled = true;
+  try { await API.setOpen(key, !open); await tick(); } catch { alert("Nepavyko pakeisti. Bandykite dar kartą."); }
+  $("toggle").disabled = false;
+};
+key ? tick() : login();
+</script>
+</body>
+</html>

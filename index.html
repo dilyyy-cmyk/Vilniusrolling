@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Balsavimas</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
+<main>
+  <header><p class="club" id="club"></p><h1 id="title" tabindex="-1"></h1><p class="mute" id="lead"></p></header>
+  <p id="loading" class="mute">Kraunama…</p>
+  <form id="form" style="max-width:none;display:block" novalidate hidden>
+    <div id="noms"></div>
+    <div class="bar"><div><p id="status" role="status"></p><button id="send">Balsuoti</button></div></div>
+  </form>
+  <section id="done" class="panel" hidden></section>
+</main>
+<script src="config.js"></script><script src="api.js"></script>
+<script>
+const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+document.title = `${C.pavadinimas} | ${C.klubas}`;
+$("club").textContent = C.klubas; $("title").textContent = C.pavadinimas; $("lead").textContent = C.aprasymas;
+$("demo").hidden = !API.demo;
+const DONE = "vr-done";
+
+for (const n of N) {
+  const f = el("fieldset"), l = el("legend"); l.append(el("h2", "", n.pavadinimas)); f.append(l); f.id = "f-" + n.id;
+  for (const k of n.kandidatai) {
+    const o = el("label", "opt"), i = el("input"); i.type = "radio"; i.name = n.id; i.value = k.id;
+    o.append(i, el("span", "", k.vardas)); f.append(o);
+  }
+  $("noms").append(f);
+}
+const picks = () => Object.fromEntries(new FormData($("form")));
+const say = (t, bad) => { $("status").textContent = t; $("status").className = bad ? "err" : ""; };
+const progress = () => say(`Pasirinkta ${Object.keys(picks()).length} iš ${N.length}`);
+
+function finish(title, text, p, again) {
+  $("loading").hidden = $("form").hidden = true; $("lead").hidden = true; $("title").textContent = title;
+  const d = $("done"); d.replaceChildren(el("p", "", text)); d.hidden = false;
+  if (p) {
+    const dl = el("dl");
+    for (const n of N) { const k = n.kandidatai.find(k => k.id === p[n.id]); if (!k) continue;
+      const r = el("div"); r.append(el("dt", "", n.pavadinimas), el("dd", "", k.vardas)); dl.append(r); }
+    d.append(dl);
+  }
+  if (again) { const b = el("button", "quiet", again[0]); b.onclick = again[1]; d.append(b); }
+  scrollTo(0, 0); $("title").focus({ preventScroll: true });
+}
+const reload = () => location.reload();
+const thanks = p => finish("Ačiū, balsas gautas", "Tavo pasirinkimai:", p,
+  API.demo && ["Balsuoti dar kartą (bandymui)", () => { API.store.del(DONE); reload(); }]);
+const already = () => finish("Iš šio įrenginio jau balsuota", "Vienas įrenginys gali balsuoti vieną kartą.");
+const closed = () => finish("Balsavimas uždarytas", "Balsai šiuo metu nepriimami.", null, ["Patikrinti dar kartą", reload]);
+
+$("form").onchange = progress;
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const p = picks(), miss = N.find(n => !p[n.id]);
+  if (miss) {
+    say(`Dar nepasirinkta: ${miss.pavadinimas}`, true);
+    const f = $("f-" + miss.id); f.querySelector("input").focus({ preventScroll: true }); f.scrollIntoView({ block: "center" });
+    return;
+  }
+  $("send").disabled = true; say("Siunčiama…");
+  try {
+    const r = await API.vote(p);
+    if (r === "closed") return closed();
+    API.store.set(DONE, JSON.stringify(r === "ok" ? p : {}));
+    r === "ok" ? thanks(p) : already();
+  } catch { say("Nepavyko išsiųsti. Patikrink ryšį ir bandyk dar kartą.", true); }
+  finally { $("send").disabled = false; }
+};
+(async () => {
+  let d = null; try { d = JSON.parse(API.store.get(DONE)); } catch {}
+  if (d) return Object.keys(d).length ? thanks(d) : already();
+  try {
+    if (!await API.isOpen()) return closed();
+    $("loading").hidden = true; $("form").hidden = false; progress();
+  } catch { finish("Nepavyko prisijungti", "Patikrink interneto ryšį ir bandyk dar kartą.", null, ["Bandyti dar kartą", reload]); }
+})();
+</script>
+</body>
+</html>
