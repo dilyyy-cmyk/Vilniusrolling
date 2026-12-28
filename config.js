@@ -6,7 +6,8 @@ window.BALSAVIMAS = {
   supabaseKey: "sb_publishable_KdKrlbazuOREkK1QTvN9Wg_WunCFBIM",
 
   klubas: "Vilnius Rolling",
-  renginys: "Lietuvos riedučių apdovanojimai",
+  santrumpa: "VRRA",
+  renginys: "Vilniusrolling riedučių apdovanojimai",
   pavadinimas: "Best\nof ‘26",          // \n – nauja eilutė
   aprasymas: "Įrašyk savo laimėtoją kiekvienoje nominacijoje. Vienai nominacijai – 1 balsas.",
 

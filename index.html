@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Best of ‘26 | Vilnius Rolling</title>
-<meta name="description" content="Lietuvos riedučių apdovanojimai. Balsuok už savo laimėtojus.">
+<meta name="description" content="Vilniusrolling riedučių apdovanojimai. Balsuok už savo laimėtojus.">
 <meta property="og:type" content="website"><meta property="og:locale" content="lt_LT">
 <meta property="og:url" content="https://vilniusrolling.lt/">
 <meta property="og:title" content="Best of ‘26 | Vilnius Rolling">
-<meta property="og:description" content="Lietuvos riedučių apdovanojimai. Balsuok už savo laimėtojus.">
+<meta property="og:description" content="Vilniusrolling riedučių apdovanojimai. Balsuok už savo laimėtojus.">
 <meta property="og:image" content="https://vilniusrolling.lt/perziura.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vilnius Rolling logotipas">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=8">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
 <p class="rail" id="rail" aria-hidden="true"></p>
 <main>
-  <header><img class="logo" src="zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p id="club"></p></div><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p></header>
+  <header><img class="logo" src="zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="VRRA"><b>V</b><b>R</b><b>R</b><b>A</b></p><p id="club"></p></div><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p></header>
   <p id="loading" class="mute">Kraunama…</p>
   <form id="form" style="max-width:none;display:block" novalidate hidden>
     <div id="noms"></div>
@@ -27,7 +27,7 @@
   <section id="done" class="panel" hidden></section>
   <footer><p id="foot"></p></footer>
 </main>
-<script src="config.js?v=8"></script><script src="api.js?v=8"></script>
+<script src="config.js?v=10"></script><script src="api.js?v=10"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -60,9 +60,10 @@ function sticker() {
   add("circle", { cx: 200, cy: 200, r: 200, fill: "#fbd748" });
   add("path", { id: "ring", d: "M200 42a158 158 0 1 1 0 316a158 158 0 1 1 0-316", fill: "none" });
   const t = add("text", { class: "ring" }), tp = document.createElementNS(NS, "textPath");
-  tp.setAttribute("href", "#ring"); tp.setAttribute("startOffset", "110"); tp.setAttribute("textLength", "772");
+  tp.setAttribute("href", "#ring"); tp.setAttribute("startOffset", "122"); tp.setAttribute("textLength", "748");
   tp.textContent = C.renginys.toUpperCase(); t.append(tp);
-  [..."LRA"].forEach((c, i) => { add("circle", { cx: 168 + i * 32, cy: 58, r: 17 }); add("text", { x: 168 + i * 32, y: 65, class: "l" }, c); });
+  [...C.santrumpa].forEach((c, i, a) => { const x = 200 + (i - (a.length - 1) / 2) * 32;
+    add("circle", { cx: x, cy: 58, r: 17 }); add("text", { x, y: 65, class: "l" }, c); });
   C.pavadinimas.toUpperCase().split("\n").forEach((c, i) => add("text", { x: 200, y: 188 + i * 70, class: "b" }, c));
   add("text", { x: 200, y: 294, class: "m" }, "BALSAS GAUTAS");
   return s;
