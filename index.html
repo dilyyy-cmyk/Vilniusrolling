@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vilnius Rolling logotipas">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=12">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
@@ -28,7 +28,7 @@
   <section id="done" class="panel" hidden></section>
   <footer><p id="foot"></p></footer>
 </main>
-<script src="config.js?v=12"></script><script src="api.js?v=12"></script>
+<script src="config.js?v=13"></script><script src="api.js?v=13"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -122,7 +122,8 @@ function countdown(s) {
   clearInterval(ticking);
   if (!s.closes_at) { $("clock").hidden = true; return; }
   const end = Date.parse(s.closes_at), skew = Date.parse(s.now) - Date.now();
-  $("until").textContent = `Balsuok iki ${API.when(s.closes_at)}`;
+  $("until").textContent = s.extra ? `Papildomas laikas! Balsuok iki ${API.when(s.closes_at).split(" ").pop()}` : `Balsuok iki ${API.when(s.closes_at)}`;
+  $("clock").classList.toggle("extra", !!s.extra);
   const draw = () => {
     const left = Math.max(0, Math.ceil((end - Date.now() - skew) / 1000));
     const parts = [[Math.floor(left / 86400), "d."], [Math.floor(left / 3600) % 24, "val."], [Math.floor(left / 60) % 60, "min."], [left % 60, "sek."]];

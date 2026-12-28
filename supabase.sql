@@ -24,14 +24,19 @@ alter table public.vr_settings add column if not exists round int not null defau
 
 alter table public.vr_settings add column if not exists closes_at timestamptz;
 
-create or replace function public.voting_state() returns jsonb
-language sql stable security definer set search_path = '' as
-$$ select jsonb_build_object('open', is_open and (closes_at is null or now() < closes_at),
-     'round', round, 'closes_at', closes_at, 'now', now()) from public.vr_settings $$;
+alter table public.vr_settings add column if not exists extra_minutes int not null default 0 check (extra_minutes between 0 and 1440);
 
 create or replace function public.voting_open() returns boolean
 language sql stable security definer set search_path = '' as
-$$ select is_open and (closes_at is null or now() < closes_at) from public.vr_settings $$;
+$$ select is_open and (closes_at is null or now() < closes_at + make_interval(mins => extra_minutes)) from public.vr_settings $$;
+
+-- "closes_at" grąžina dabar galiojantį terminą: iš pradžių pagrindinį, po jo – papildomo laiko pabaigą.
+create or replace function public.voting_state() returns jsonb
+language sql stable security definer set search_path = '' as
+$$ select jsonb_build_object('open', public.voting_open(), 'round', round, 'now', now(),
+     'extra', coalesce(now() >= closes_at and extra_minutes > 0, false),
+     'closes_at', case when now() >= closes_at then closes_at + make_interval(mins => extra_minutes) else closes_at end)
+   from public.vr_settings $$;
 
 create or replace function public.cast_ballot(p_voter uuid, p_picks jsonb) returns text
 language plpgsql security definer set search_path = '' as $$
@@ -61,7 +66,8 @@ begin
   if p_key is distinct from s.results_key then raise exception 'bad_key'; end if;
   return jsonb_build_object(
     'open', public.voting_open(),
-    'closes_at', s.closes_at,
+    'closes_at', public.voting_state()->'closes_at',
+    'extra', public.voting_state()->'extra',
     'ballots', (select count(*) from public.vr_ballots),
     'rows', coalesce((
       select jsonb_agg(jsonb_build_array(e.key, e.value, upper(left(md5(b.voter::text), 6))) order by b.created_at)
@@ -76,7 +82,7 @@ begin
     raise exception 'bad_key';
   end if;
   update public.vr_settings set is_open = p_open,
-    closes_at = case when p_open and closes_at <= now() then null else closes_at end
+    closes_at = case when p_open and closes_at + make_interval(mins => extra_minutes) <= now() then null else closes_at end
   where id;
 end $$;
 
@@ -103,6 +109,6 @@ revoke all on function public.voting_state(), public.clear_votes(text) from publ
 grant execute on function public.voting_state(), public.clear_votes(text) to anon, authenticated;
 
 -- Balsavimo pabaiga (null – be termino):
--- update public.vr_settings set closes_at = '2026-12-29 21:30 Europe/Vilnius' where id;
+-- update public.vr_settings set closes_at = '2026-12-29 21:30 Europe/Vilnius', extra_minutes = 10 where id;
 
 select results_key as "REZULTATŲ RAKTAS" from public.vr_settings;

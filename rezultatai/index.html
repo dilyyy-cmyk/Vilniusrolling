@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vilnius Rolling logotipas">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=12">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=13">
 </head>
 <body class="live">
 <p class="demo" id="demo" hidden>Bandomasis režimas: rodomi tik šios naršyklės balsai.</p>
@@ -38,7 +38,7 @@
     <div class="acts"><button id="no" autofocus>Atšaukti</button><button class="quiet danger" id="yes">Taip, ištrinti</button></div>
   </dialog>
 </main>
-<script src="../config.js?v=12"></script><script src="../api.js?v=12"></script>
+<script src="../config.js?v=13"></script><script src="../api.js?v=13"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -53,7 +53,7 @@ const order = C.nominacijos.map(n => n.id), clean = s => String(s).replace(/\s+/
 let table = [], shown = "";
 function draw(d) {
   open = d.open; $("total").textContent = d.ballots;
-  $("state").textContent = open ? `Balsavimas vyksta${d.closes_at ? ` iki ${API.when(d.closes_at)}` : ""}` : "Balsavimas uždarytas";
+  $("state").textContent = open ? `${d.extra ? "Papildomas laikas" : "Balsavimas vyksta"}${d.closes_at ? ` iki ${API.when(d.closes_at)}` : ""}` : "Balsavimas uždarytas";
   $("toggle").textContent = open ? "Uždaryti balsavimą" : "Atidaryti balsavimą";
   table = d.rows.filter(r => order.includes(r[0]))
     .sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
