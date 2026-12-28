@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Rezultatai</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=3">
 </head>
 <body class="live">
 <p class="demo" id="demo" hidden>Bandomasis režimas: rodomi tik šios naršyklės balsai.</p>
 <main>
   <section id="login" hidden>
-    <header><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1></header>
+    <header><img class="logo" src="../zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1></header>
     <form id="form"><label for="key">Rezultatų raktas</label>
       <input id="key" type="password" autocomplete="current-password" required>
       <p class="err" id="lerr" role="alert"></p><button>Rodyti rezultatus</button></form>
   </section>
   <section id="view" hidden>
-    <div class="top"><div><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
+    <div class="top"><div><img class="logo" src="../zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
       <div><p class="total" id="total">0</p><p class="mute">balsavo</p></div></div>
     <div class="grid" id="grid"></div>
-    <div class="foot"><p id="upd" class="mute" role="status"></p><img src="../zenklas.png" alt="" width="72"><button class="quiet" id="toggle"></button></div>
+    <div class="foot"><p id="upd" class="mute" role="status"></p><button class="quiet" id="toggle"></button></div>
   </section>
 </main>
-<script src="../config.js"></script><script src="../api.js"></script>
+<script src="../config.js?v=3"></script><script src="../api.js?v=3"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };

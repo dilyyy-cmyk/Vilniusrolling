@@ -3,22 +3,22 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Balsavimas</title>
-<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
 <p class="rail" id="rail" aria-hidden="true"></p>
 <main>
-  <header><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p id="club"></p></div><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p></header>
+  <header><img class="logo" src="zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="LRA"><b>L</b><b>R</b><b>A</b></p><p id="club"></p></div><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p></header>
   <p id="loading" class="mute">Kraunama…</p>
   <form id="form" style="max-width:none;display:block" novalidate hidden>
     <div id="noms"></div>
     <div class="bar"><div><div class="prog"><p class="dots" id="dots" aria-hidden="true"></p><p id="status" role="status"></p></div><button id="send">Balsuoti</button></div></div>
   </form>
   <section id="done" class="panel" hidden></section>
-  <footer><img src="zenklas.png" alt="" width="96"><p id="foot"></p></footer>
+  <footer><p id="foot"></p></footer>
 </main>
-<script src="config.js"></script><script src="api.js"></script>
+<script src="config.js?v=3"></script><script src="api.js?v=3"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
