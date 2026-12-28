@@ -44,7 +44,7 @@
     async results(k) {
       if (!demo) return rpc("get_results", { p_key: k });
       const all = demoBallots();
-      return { open: demoOpen(), ballots: all.length, rows: all.flatMap(b => Object.entries(b)) };
+      return { open: demoOpen(), ballots: all.length, rows: all.flatMap((b, i) => Object.entries(b).map(e => [...e, `DEMO${i + 1}`])) };
     },
     async clear(k) {
       if (!demo) return rpc("clear_votes", { p_key: k });

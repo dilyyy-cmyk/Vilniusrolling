@@ -55,9 +55,10 @@ fieldset{margin-bottom:2.4rem}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.0625rem}
 th{text-align:left;font-weight:400;color:var(--mute);font-size:.875rem;text-transform:uppercase;border-bottom:1px solid var(--ink)}
 th,td{padding:.7rem 1rem .7rem 0;vertical-align:top;overflow-wrap:anywhere}td{border-bottom:1px solid var(--line)}
-td:last-child{font-weight:700}.first td{border-top:1px solid var(--ink)}#empty{padding:1.2rem 0}
+td.win{font-weight:700}.id{width:6.2rem;padding-right:0}td.id{color:var(--mute)}.first td{border-top:1px solid var(--ink)}#empty{padding:1.2rem 0}
 /* Plačiame ekrane logotipas stovi šalia vertikalaus klubo pavadinimo */
 @media(min-width:1280px){body:not(.live) .logo{--r:calc((100vh - 110px) / 8.45);position:fixed;top:20px;right:calc(2vw + var(--r) + 1.5rem);width:min(15rem,calc(48vw - 20rem - var(--r) - 3rem));margin:0}}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem}button.danger{border-color:var(--bad);color:var(--bad)}button.danger:hover{background:var(--bad);border-color:var(--bad);color:#000}
 dialog{max-width:32rem;width:calc(100% - 2.2rem);background:#000;color:var(--ink);border:1px solid var(--ink);padding:1.6rem}dialog::backdrop{background:rgb(0 0 0/.75)}
 dialog[open]{display:grid;gap:1.1rem}#derr:empty{display:none}
+@media(max-width:480px){table{font-size:.9rem}th,td{padding-right:.6rem}.id{width:3.9rem;padding-right:0}}

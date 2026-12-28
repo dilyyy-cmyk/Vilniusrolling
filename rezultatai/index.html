@@ -12,7 +12,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Vilnius Rolling logotipas">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=10">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=11">
 </head>
 <body class="live">
 <p class="demo" id="demo" hidden>Bandomasis režimas: rodomi tik šios naršyklės balsai.</p>
@@ -27,7 +27,7 @@
     <div class="top"><div><img class="logo" src="../zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="VRRA"><b>V</b><b>R</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
       <div><p class="total" id="total">0</p><p class="mute">balsavo</p></div></div>
     <div class="copybar"><button id="copy">Kopijuoti lentelę</button><p id="copied" role="status"></p></div>
-    <table><thead><tr><th>Nominacija</th><th>Laimėtojas</th></tr></thead><tbody id="rows"></tbody></table>
+    <table><thead><tr><th>Nominacija</th><th>Laimėtojas</th><th class="id">ID</th></tr></thead><tbody id="rows"></tbody></table>
     <p id="empty" class="mute">Balsų dar nėra. Nauji atsiras čia patys.</p>
     <div class="foot"><p id="upd" class="mute" role="status"></p><div class="acts"><button class="quiet" id="toggle"></button><button class="quiet danger" id="clear">Ištrinti visus balsus</button></div></div>
   </section>
@@ -38,7 +38,7 @@
     <div class="acts"><button id="no" autofocus>Atšaukti</button><button class="quiet danger" id="yes">Taip, ištrinti</button></div>
   </dialog>
 </main>
-<script src="../config.js?v=10"></script><script src="../api.js?v=10"></script>
+<script src="../config.js?v=11"></script><script src="../api.js?v=11"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
@@ -57,12 +57,12 @@ function draw(d) {
   $("toggle").textContent = open ? "Uždaryti balsavimą" : "Atidaryti balsavimą";
   table = d.rows.filter(r => order.includes(r[0]))
     .sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
-    .map(([n, w]) => [C.nominacijos[order.indexOf(n)].pavadinimas, clean(w)]);
+    .map(([n, w, id]) => [C.nominacijos[order.indexOf(n)].pavadinimas, clean(w), id || ""]);
   const sig = JSON.stringify(table);
   if (sig !== shown) { // perpiešiama tik atsiradus naujų balsų
     shown = sig;
     $("rows").replaceChildren(...table.map((r, i) => {
-      const tr = el("tr", i && table[i - 1][0] !== r[0] ? "first" : ""); tr.append(el("td", "", r[0]), el("td", "", r[1])); return tr;
+      const tr = el("tr", i && table[i - 1][0] !== r[0] ? "first" : ""); tr.append(el("td", "", r[0]), el("td", "win", r[1]), el("td", "id", r[2])); return tr;
     }));
   }
   $("empty").hidden = table.length > 0; $("copy").disabled = !table.length; $("clear").hidden = !d.ballots;
@@ -84,7 +84,7 @@ async function tick() {
 }
 $("form").onsubmit = e => { e.preventDefault(); key = $("key").value.trim(); if (key) tick(); };
 $("copy").onclick = async () => {
-  const txt = [["Nominacija", "Laimėtojas"], ...table].map(r => r.join("\t")).join("\n"), n = table.length;
+  const txt = [["Nominacija", "Laimėtojas", "Balsuotojo ID"], ...table].map(r => r.join("\t")).join("\n"), n = table.length;
   let ok = true;
   try { await navigator.clipboard.writeText(txt); }
   catch {

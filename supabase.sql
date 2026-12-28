@@ -54,7 +54,7 @@ begin
     'open', s.is_open,
     'ballots', (select count(*) from public.vr_ballots),
     'rows', coalesce((
-      select jsonb_agg(jsonb_build_array(e.key, e.value) order by b.created_at)
+      select jsonb_agg(jsonb_build_array(e.key, e.value, upper(left(md5(b.voter::text), 6))) order by b.created_at)
       from public.vr_ballots b, jsonb_each_text(b.picks) e), '[]'::jsonb));
 end $$;
 
