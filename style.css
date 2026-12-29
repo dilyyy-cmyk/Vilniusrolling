@@ -62,3 +62,5 @@ dialog[open]{display:grid;gap:1.1rem}#derr:empty{display:none}
 .digits b{display:block;font:750 clamp(2.5rem,12vw,4rem)/1 Tight,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .digits span{color:var(--mute);font-size:.9rem}
 #clock.extra{background:var(--sun);color:#000;padding:1rem 1.1rem 1.1rem}.extra #until{font-weight:700}.extra .digits,.extra .digits span{color:#000}
+/* Balsavimo puslapio antraštė centruota (dizainerio pastaba) */
+body:not(.live) header{text-align:center}h1.hero{margin-left:0;margin-right:0}#lead{text-wrap:balance}.digits{justify-content:center}
