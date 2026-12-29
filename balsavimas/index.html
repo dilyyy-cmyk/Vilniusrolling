@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="lt">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Best of ‘26 | Vilnius Rolling</title>
+<meta name="description" content="Vilniusrolling riedučių apdovanojimai. Balsuok už savo laimėtojus.">
+<meta property="og:type" content="website"><meta property="og:locale" content="lt_LT">
+<meta property="og:url" content="https://vilniusrolling.lt/balsavimas/">
+<meta property="og:title" content="Best of ‘26 | Vilnius Rolling">
+<meta property="og:description" content="Vilniusrolling riedučių apdovanojimai. Balsuok už savo laimėtojus.">
+<meta property="og:image" content="https://vilniusrolling.lt/perziura-vrra.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VRRA logotipas">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=17">
+</head>
+<body>
+<p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
+<p class="rail" id="rail" aria-hidden="true"></p>
+<main>
+  <header><img class="logo" src="../vrra.svg" alt="VRRA. Vilniusrolling riedučių apdovanojimai" width="936" height="636"><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p>
+    <div id="clock" hidden><p id="until"></p><div class="digits" id="digits" role="timer"></div></div></header>
+  <p id="loading" class="mute">Kraunama…</p>
+  <form id="form" style="max-width:none;display:block" novalidate hidden>
+    <div id="noms"></div>
+    <div class="bar"><div><div class="prog"><p class="dots" id="dots" aria-hidden="true"></p><p id="status" role="status"></p></div><button id="send">Balsuoti</button></div></div>
+  </form>
+  <section id="done" class="panel" hidden></section>
+  <section class="partners" aria-labelledby="ph"><h2 id="ph">Partners</h2>
+    <div><img src="../partneriai/h2bc.png" alt="H2BC" width="520" height="509"><img src="../partneriai/kaipkam.png" alt="KAIPKAM Kombucha" width="520" height="426"></div>
+  </section>
+  <footer><p id="foot"></p></footer>
+</main>
+<script src="../config.js?v=17"></script><script src="../api.js?v=17"></script>
+<script>
+const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+document.title = `${C.pavadinimas.replace("\n", " ")} | ${C.klubas}`;
+$("foot").textContent = C.klubas;
+$("rail").textContent = C.klubas.replace(/\s/g, ""); $("title").textContent = C.pavadinimas; $("lead").textContent = C.aprasymas;
+$("demo").hidden = !API.demo;
+const DONE = "vr-done3";
+let round = null;
+
+for (const n of N) {
+  const f = el("fieldset"), l = el("legend"); l.append(el("span", "cat", `Nominacija ${N.indexOf(n) + 1}/${N.length}`), el("h2", "", n.pavadinimas)); if (n.aprasymas) l.append(el("span", "mute", n.aprasymas)); f.append(l); f.id = "f-" + n.id;
+  const i = el("input", "write"); i.type = "text"; i.name = n.id; i.maxLength = 60; i.placeholder = "Vardas";
+  i.autocomplete = "off"; i.spellcheck = false; i.enterKeyHint = "next"; i.setAttribute("aria-label", `${n.pavadinimas}: laimėtojas`);
+  f.append(i);
+  $("noms").append(f);
+}
+const picks = () => Object.fromEntries([...new FormData($("form"))].map(([k, v]) => [k, v.replace(/\s+/g, " ").trim()]).filter(e => e[1]));
+const say = (t, bad) => { $("status").textContent = t; $("status").className = bad ? "err" : ""; };
+const progress = () => {
+  const p = picks();
+  $("dots").replaceChildren(...N.map(n => el("i", p[n.id] ? "on" : "")));
+  say(`Įrašyta ${Object.keys(p).length} iš ${N.length}`);
+};
+const NS = "http://www.w3.org/2000/svg";
+function sticker() {
+  const s = document.createElementNS(NS, "svg"), add = (t, a, txt) => { const e = document.createElementNS(NS, t);
+    for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; s.append(e); return e; };
+  s.setAttribute("viewBox", "0 0 400 400"); s.setAttribute("class", "sticker"); s.setAttribute("aria-hidden", "true");
+  add("circle", { cx: 200, cy: 200, r: 200, fill: "#fbd748" });
+  add("path", { id: "ring", d: "M200 42a158 158 0 1 1 0 316a158 158 0 1 1 0-316", fill: "none" });
+  const t = add("text", { class: "ring" }), tp = document.createElementNS(NS, "textPath");
+  tp.setAttribute("href", "#ring"); tp.setAttribute("startOffset", "122"); tp.setAttribute("textLength", "748");
+  tp.textContent = C.renginys.toUpperCase(); t.append(tp);
+  [...C.santrumpa].forEach((c, i, a) => { const x = 200 + (i - (a.length - 1) / 2) * 32;
+    add("circle", { cx: x, cy: 58, r: 17 }); add("text", { x, y: 65, class: "l" }, c); });
+  C.pavadinimas.toUpperCase().split("\n").forEach((c, i) => add("text", { x: 200, y: 188 + i * 70, class: "b" }, c));
+  add("text", { x: 200, y: 294, class: "m" }, "BALSAS GAUTAS");
+  return s;
+}
+
+function finish(title, text, p, again) {
+  $("loading").hidden = $("form").hidden = true; $("lead").hidden = true; clearInterval(ticking); $("clock").hidden = true; $("title").textContent = title; $("title").className = "";
+  const d = $("done"); d.replaceChildren(...(p ? [sticker()] : []), el("p", "", text)); d.hidden = false;
+  if (p) {
+    const dl = el("dl");
+    for (const n of N) { if (!p[n.id]) continue;
+      const r = el("div"); r.append(el("dt", "", n.pavadinimas), el("dd", "", p[n.id])); dl.append(r); }
+    d.append(dl);
+  }
+  if (again) { const b = el("button", "quiet", again[0]); b.onclick = again[1]; d.append(b); }
+  scrollTo(0, 0); $("title").focus({ preventScroll: true });
+}
+const reload = () => location.reload();
+const thanks = p => finish("Ačiū, balsas gautas", "Tavo balsai:", p,
+  API.demo && ["Balsuoti dar kartą (bandymui)", () => { API.store.del(DONE); reload(); }]);
+const already = () => finish("Iš šio įrenginio jau balsuota", "Vienas įrenginys gali balsuoti vieną kartą.");
+const closed = () => finish("Balsavimas uždarytas", "Balsai šiuo metu nepriimami.", null, ["Patikrinti dar kartą", reload]);
+
+let skip = false;
+// "Enter" telefone perkelia į kitą laukelį, o ne siunčia balsą
+$("form").onkeydown = e => {
+  if (e.key !== "Enter" || e.target.type !== "text") return;
+  e.preventDefault(); const all = [...document.querySelectorAll(".write")];
+  (all[all.indexOf(e.target) + 1] || $("send")).focus();
+};
+$("form").oninput = () => { skip = false; $("send").textContent = "Balsuoti"; progress(); };
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  const p = picks(), miss = N.find(n => !p[n.id]);
+  if (miss && skip && Date.now() - skip < 800) return; // netyčinis dvigubas paspaudimas
+  if (miss && !skip) {
+    const none = !Object.keys(p).length;
+    say(none ? "Įrašyk bent vieną" : `Trūksta ${N.filter(n => !p[n.id]).length} iš ${N.length}`, true);
+    if (!none) { skip = Date.now(); $("send").textContent = "Vis tiek balsuoti"; }
+    const f = $("f-" + miss.id); f.querySelector("input").focus({ preventScroll: true }); f.scrollIntoView({ block: "center" });
+    return;
+  }
+  $("send").disabled = true; say("Siunčiama…");
+  try {
+    const r = await API.vote(p);
+    if (r === "closed") return closed();
+    API.store.set(DONE, JSON.stringify({ round, p: r === "ok" ? p : null }));
+    r === "ok" ? thanks(p) : already();
+  } catch { say("Nepavyko išsiųsti. Patikrink ryšį ir bandyk dar kartą.", true); }
+  finally { $("send").disabled = false; }
+};
+// Laikmatis eina pagal serverio laiką, todėl neteisingas telefono laikrodis netrukdo
+let ticking;
+function countdown(s) {
+  clearInterval(ticking);
+  if (!s.closes_at) { $("clock").hidden = true; return; }
+  const end = Date.parse(s.closes_at), skew = Date.parse(s.now) - Date.now();
+  $("until").textContent = s.extra ? `Papildomas laikas! Balsuok iki ${API.when(s.closes_at).split(" ").pop()}` : `Balsuok iki ${API.when(s.closes_at)}`;
+  $("clock").classList.toggle("extra", !!s.extra);
+  const draw = () => {
+    const left = Math.max(0, Math.ceil((end - Date.now() - skew) / 1000));
+    const parts = [[Math.floor(left / 86400), "d."], [Math.floor(left / 3600) % 24, "val."], [Math.floor(left / 60) % 60, "min."], [left % 60, "sek."]];
+    if (!parts[0][0]) parts.shift();
+    $("digits").replaceChildren(...parts.map(([n, u]) => { const d = el("div"); d.append(el("b", "", u === "d." ? n : String(n).padStart(2, "0")), el("span", "", u)); return d; }));
+    if (!left) { clearInterval(ticking); expired(); }
+  };
+  $("clock").hidden = false; ticking = setInterval(draw, 500); draw();
+}
+async function expired() { // terminas galėjo būti pratęstas, todėl pasitikslinama
+  try { const s = await API.state(); if (s.open) return countdown(s); } catch {}
+  if (!$("form").hidden) closed();
+}
+(async () => {
+  let d = null; try { d = JSON.parse(API.store.get(DONE)); } catch {}
+  const voted = () => d.p ? thanks(d.p) : already();
+  try {
+    const s = await API.state(); round = s.round;
+    if (d && d.round === round) return voted();
+    if (!s.open) return closed();
+    $("loading").hidden = true; $("form").hidden = false; progress(); countdown(s);
+  } catch { if (d) return voted(); finish("Nepavyko prisijungti", "Patikrink interneto ryšį ir bandyk dar kartą.", null, ["Bandyti dar kartą", reload]); }
+})();
+</script>
+</body>
+</html>

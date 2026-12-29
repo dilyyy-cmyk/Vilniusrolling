@@ -1,155 +1,264 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="lt">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Best of ‘26 | Vilnius Rolling</title>
-<meta name="description" content="Vilniusrolling riedučių apdovanojimai. Balsuok už savo laimėtojus.">
-<meta property="og:type" content="website"><meta property="og:locale" content="lt_LT">
-<meta property="og:url" content="https://vilniusrolling.lt/">
-<meta property="og:title" content="Best of ‘26 | Vilnius Rolling">
-<meta property="og:description" content="Vilniusrolling riedučių apdovanojimai. Balsuok už savo laimėtojus.">
-<meta property="og:image" content="https://vilniusrolling.lt/perziura-vrra.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="VRRA logotipas">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css?v=17">
+<meta charset="utf-8">
+<title>Vilnius Rolling | Agresyvių riedučių klubas</title>
+<meta name="description" content="Lietuvos agresyvių riedučių klubas nuo 2004. Istorija, filmai, treniruotės, renginiai ir merch.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vilniusrolling.lt/">
+<meta property="og:title" content="Vilnius Rolling"><meta property="og:description" content="Lietuvos agresyvių riedučių klubas nuo 2004.">
+<meta property="og:image" content="https://vilniusrolling.lt/perziura.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="favicon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Inter+Tight:wght@400;500;600;750&family=JetBrains+Mono:wght@400;600;800&display=swap">
+<style>
+:root{--grey:#d9d9d8;--ink:#0b0b0b;--sun:#fbd748;--soft:#55555a;--h:clamp(560px,86vh,800px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--grey);color:var(--ink);color-scheme:light;font:16px/1.55 "Inter Tight",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:750;letter-spacing:-.025em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(2.1rem,5.2vw,3.4rem)}h3{font-size:1.25rem;line-height:1.2;font-weight:600}
+p{max-width:62ch}img{display:block;max-width:100%}a{color:inherit}
+.m,label,small{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.875rem;line-height:1.45}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.blk{background:var(--ink);color:#f2f2f2;--soft:#a9a9ad}.sun{background:var(--sun)}.wht{background:#fff}
+.sub{color:var(--soft);margin-top:14px;font-size:1.0625rem}
+button,.btn{font:600 .95rem "JetBrains Mono",monospace;min-height:46px;padding:0 20px;border:1.5px solid currentColor;border-radius:99px;background:none;color:inherit;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.btn.on,button.on{background:var(--ink);color:#fff;border-color:var(--ink)}.blk .on{background:var(--sun);color:#000;border-color:var(--sun)}
+button:hover,.btn:hover{background:var(--sun);color:#000;border-color:var(--ink)}
+:focus-visible{outline:3px solid #2a5bff;outline-offset:3px}
+input,textarea,select{font:16px "JetBrains Mono",monospace;width:100%;padding:12px;border:1.5px solid var(--ink);border-radius:0;background:#fff;color:#000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<p class="demo" id="demo" hidden>Bandomasis režimas: balsai saugomi tik šioje naršyklėje.</p>
-<p class="rail" id="rail" aria-hidden="true"></p>
-<main>
-  <header><img class="logo" src="vrra.svg" alt="VRRA. Vilniusrolling riedučių apdovanojimai" width="936" height="636"><h1 id="title" class="hero" tabindex="-1"></h1><p class="mute" id="lead"></p>
-    <div id="clock" hidden><p id="until"></p><div class="digits" id="digits" role="timer"></div></div></header>
-  <p id="loading" class="mute">Kraunama…</p>
-  <form id="form" style="max-width:none;display:block" novalidate hidden>
-    <div id="noms"></div>
-    <div class="bar"><div><div class="prog"><p class="dots" id="dots" aria-hidden="true"></p><p id="status" role="status"></p></div><button id="send">Balsuoti</button></div></div>
-  </form>
-  <section id="done" class="panel" hidden></section>
-  <section class="partners" aria-labelledby="ph"><h2 id="ph">Partners</h2>
-    <div><img src="partneriai/h2bc.png" alt="H2BC" width="520" height="509"><img src="partneriai/kaipkam.png" alt="KAIPKAM Kombucha" width="520" height="426"></div>
-  </section>
-  <footer><p id="foot"></p></footer>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="heart" viewBox="0 0 936.2 396.1"><path d="M489.4 126.5H571.3L626.4 85.9 586.2 55.3 529.7 98.2 400 0H318.3ZM529.7 66.8 586.2 24 728.4 132 707.4 147.4 488.9 308.6 531.2 340.4 811 132.7 632.2 0H535.6L487.9 35.2ZM757.9 0H674.1L852.9 132.7 531.2 371.6 473.3 328.2 209.4 133.2 271.9 87 232.6 57.8 127.1 136.6 473.6 396.1H583.5L936.2 133.2ZM85.4 136.6 232.6 26.7 366.8 126.5H447.3L276.2 0H178.3L0 133.2 352.7 396.1H431.9Z"/></symbol></svg>
+
+<style>
+.demo{max-width:none;background:var(--sun);padding:8px max(5vw,16px);text-align:center}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;display:flex;align-items:center;gap:18px;padding:0 max(5vw,16px);height:60px}
+.top>a{flex:none}.top>a svg{width:62px;height:27px;fill:#fff;display:block}
+.top nav{flex:1;display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}.top nav a{flex:none;line-height:44px;text-decoration:none;font-weight:500}.top nav a:hover{color:var(--sun)}
+.top button{flex:none;min-height:40px;padding:0 15px;background:var(--sun);color:#000;border-color:var(--sun)}.lang{flex:none;display:flex}.top .lang button{background:none;color:#fff;border:0;padding:0 9px;min-width:40px;justify-content:center}.top .lang [aria-pressed=true]{color:var(--sun);text-decoration:underline;text-underline-offset:5px}@media(max-width:560px){.top{gap:10px}.top>a svg{width:48px}.top nav{gap:15px}.top button{padding:0 11px}.top .lang button{padding:0 4px;min-width:34px}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40vw) auto;height:var(--h);grid-template-rows:var(--h);overflow:hidden}
+.hero>div{padding:clamp(24px,4vw,56px) clamp(20px,4vw,56px) clamp(24px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.hero h1{font-size:clamp(2.2rem,4.3vw,4.2rem);line-height:.96}
+.hero>div>svg{width:min(100%,190px);flex:none;height:auto;aspect-ratio:936/396}
+.hero>img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.rail{writing-mode:vertical-rl;transform:rotate(180deg);font:800 calc(var(--h)/8.6)/1 "JetBrains Mono",monospace;text-align:center;padding:0 10px;height:var(--h);white-space:nowrap;overflow:hidden}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+@media(max-width:760px){.hero{--h:430px;height:auto;grid-template-rows:auto;grid-template-columns:minmax(0,1fr) auto}.hero>img{height:var(--h);order:1}.rail{order:2;font-size:calc(var(--h)/8.6)}.hero>div{order:3;grid-column:1/-1;padding-block:26px 40px}.hero>div>svg{display:none}}
+</style>
+<p class="demo m" data-en="Demo of the future club site: some prices, times and dates are samples, and forms don’t send anything yet.">Būsimos klubo svetainės demo: dalis kainų, laikų ir datų pavyzdinės, formos dar nieko nesiunčia.</p>
+<header class="top"><a href="#top" aria-label="Vilnius Rolling, į pradžią"><svg><use href="#heart"/></svg></a>
+<nav aria-label="Pagrindinis meniu"><a data-en="History" href="#istorija">Istorija</a><a data-en="Films" href="#filmai">Filmai</a><a data-en="Campers" href="#kemperiai">Kemperiai</a><a data-en="Training" href="#treniruotes">Treniruotės</a><a data-en="Events" href="#renginiai">Renginiai</a><a data-en="Merch" href="#merch">Merch</a><a data-en="Members" href="#nariai">Nariai</a></nav>
+<div class="lang" role="group" aria-label="Kalba / Language"><button type="button" data-l="0">LT</button><button type="button" data-l="1">EN</button></div><button id="cartb" type="button"></button></header>
+<main id="top">
+<section class="hero"><div><svg fill="#0b0b0b" aria-hidden="true"><use href="#heart"/></svg>
+<div><h1 data-en="Lithuania’s aggressive inline club since 2004">Lietuvos agresyvių riedučių klubas nuo 2004</h1>
+<p data-en="30–40 people who skate, film, compete and tour Lithuania by camper every year. Come skate with us." class="sub">30–40 žmonių, kurie važinėja, filmuoja, varžosi ir kasmet kemperiais apvažiuoja Lietuvą. Ateik pavažiuoti kartu.</p>
+<div class="acts"><a data-en="Start skating" class="btn on" href="#treniruotes">Pradėti važinėti</a><a data-en="Club history" class="btn" href="#istorija">Klubo istorija</a></div></div></div>
+<img src="skate.jpg" alt="Riedutininkas slysta turėklu, juodai baltas klubo plakato kadras">
+<p class="rail" aria-hidden="true">VILNIUSROLLING</p></section>
+
+<style>
+.hist{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-top:36px}
+#big{font:700 clamp(7rem,23vw,18rem)/.8 "Bodoni Moda",Didot,serif;letter-spacing:-.05em;margin-left:-.03em;font-variant-numeric:lining-nums}
+.hist h3{font-size:1.6rem}.hist p{margin-top:10px}
+#yr{appearance:none;width:100%;height:46px;padding:0;margin-top:34px;border:0;background:linear-gradient(#fff,#fff) center/100% 2px no-repeat;cursor:grab}
+#yr::-webkit-slider-thumb{appearance:none;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#0b0b0b 0 6px,var(--sun) 7px)}
+#yr::-moz-range-thumb{width:44px;height:44px;border:0;border-radius:50%;background:radial-gradient(circle,#0b0b0b 0 6px,var(--sun) 7px)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:10px}.chips button{border:0;padding:0 9px;min-height:44px;border-radius:0}.hist{min-height:430px}#yi{aspect-ratio:16/9;background:#1d1d1f;margin-bottom:18px;overflow:hidden;display:grid;place-items:center}#yi img{width:100%;height:100%;object-fit:cover}#yi svg{width:46%;height:46%;fill:#3a3a3d}
+@media(max-width:760px){.hist{grid-template-columns:minmax(0,1fr)}.hist>div:last-child{min-height:0}}
+</style>
+<section class="band blk" id="istorija"><div class="in"><h2 data-en="Twenty-two years on wheels">Dvidešimt dveji metai ant ratukų</h2>
+<p data-en="Roll through the years. Part of the archive still sits on tapes and phones, so we fill the empty years together." class="sub">Pasuk ratuką per metus. Dalis archyvo dar guli kasetėse ir telefonuose, todėl tuščius metus pildome kartu.</p>
+<div class="hist"><div><p id="big" aria-hidden="true">2004</p></div><div><div id="yi"></div><div aria-live="polite"><h3 id="yt"></h3><p id="yp"></p></div><div class="acts"><a class="btn on" id="yl" target="_blank" rel="noopener" hidden></a><button type="button" id="yb"></button></div></div></div>
+<label for="yr" style="position:absolute;clip-path:inset(50%)">Metai / Year</label><input type="range" id="yr" min="2004" max="2026" value="2022"><div class="chips" id="chips"></div></div></section>
+
+<style>
+.fhead{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end}
+.fg{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:14px;margin-top:34px}.fg>div{display:grid;gap:14px}
+.fv{position:relative;display:block;background:#000;color:#fff;overflow:hidden;text-decoration:none}.fv img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.fg>.fv{min-height:clamp(280px,42vw,540px)}.fg>div .fv{min-height:190px}
+.fv::after{content:"";position:absolute;inset:62% 0 0;background:linear-gradient(transparent,#000d)}
+.fv span{position:absolute;left:16px;right:74px;bottom:13px;z-index:1;font-weight:600;font-size:1.15rem;line-height:1.25}.fv small{display:block;font-weight:400}
+.fv i{position:absolute;right:14px;bottom:14px;z-index:1;width:46px;height:46px;border-radius:50%;background:var(--sun)}.fv i::before{content:"";position:absolute;left:18px;top:14px;border:9px solid transparent;border-left:14px solid #000;border-right:0}
+.fv:hover i{background:#fff}
+.tapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;list-style:none;margin:14px 0 0;padding:0}
+.tapes a{display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;min-height:50px;padding:0 14px 0 26px;border-radius:3px;text-decoration:none}
+.tapes b{background:#f3f3f1;color:#000;align-self:stretch;display:flex;align-items:center;padding:4px 12px;flex:1;margin:6px 0;font-weight:600;line-height:1.2}.tapes a:hover b{background:var(--sun)}
+@media(max-width:760px){.fg,.tapes{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="filmai"><div class="in"><div class="fhead"><div><h2 data-en="If it wasn’t filmed, it never happened">Kas nenufilmuota, to nebuvo</h2><p class="sub" data-en="Two decades of the club, straight from YouTube. Films open there.">Du klubo dešimtmečiai tiesiai iš „YouTube“. Filmai atsidaro ten.</p></div><a class="btn" href="https://www.youtube.com/@vilniusrolling1" target="_blank" rel="noopener" data-en="Club channel">Klubo kanalas</a></div>
+<div class="fg" id="fg"></div><ul class="tapes m" id="tapes"></ul></div></section>
+
+<style>
+#kemperiai{overflow:hidden;padding-bottom:0}
+.road{position:relative;margin-top:34px;height:clamp(230px,33vw,380px)}
+.road::before{content:"";position:absolute;inset:auto -50vw 0;height:34%;background:var(--ink)}
+.road::after{content:"";position:absolute;inset:auto -50vw 16%;height:5px;background:repeating-linear-gradient(90deg,#fff 0 46px,transparent 46px 92px)}
+#van{position:absolute;bottom:23%;left:0;width:clamp(210px,38vw,440px);z-index:1;transition:left 1.1s cubic-bezier(.45,0,.2,1)}
+.stops{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:28px}.stops button{border-radius:0;padding:10px 12px;justify-content:center;font-size:.9rem}
+#stop{min-height:1.6em;margin-top:18px;font-size:1.125rem}
+@media(max-width:620px){.stops{display:flex;flex-wrap:wrap}#stop{min-height:4.7em}}
+</style>
+<section class="band sun" id="kemperiai"><div class="in"><h2 data-en="Every year we pack the campers and drive across Lithuania">Kasmet susikraunam į kemperius ir važiuojam per Lietuvą</h2>
+<p data-en="Parks, rails, lakes and one shared stove. Tap a stop and drive there." style="margin-top:14px;font-size:1.0625rem">Parkai, turėklai, ežerai ir viena bendra viryklė. Spausk sustojimą ir nuvažiuok.</p>
+<div class="stops" id="stops"></div><p id="stop" aria-live="polite"></p><small data-en="Sample route.">Maršrutas pavyzdinis.</small>
+<div class="road"><svg id="van" viewBox="0 0 420 200" role="img" aria-label="Klubo kemperis su širdies ženklu"><ellipse cx="210" cy="190" rx="190" ry="7" fill="#000"/><path d="M22 168V54Q22 32 44 32H312Q336 32 342 52L349 76Q334 84 312 84L346 116Q386 121 393 138L398 168Z" fill="#f6f6f4"/><path d="M22 134H392L398 168H22Z" fill="#cfcfcc"/><path d="M22 128H386" stroke="#0b0b0b" stroke-width="7"/><path d="M291 92H306L334 118H291Z" fill="#23262b"/><path d="M296 92H304L318 105Z" fill="#6d757f"/><rect x="250" y="50" width="62" height="20" rx="5" fill="#23262b"/><rect x="42" y="50" width="52" height="34" rx="6" fill="#23262b"/><path d="M46 80 70 52H84L58 82Z" fill="#6d757f"/><rect x="226" y="88" width="46" height="78" rx="5" fill="none" stroke="#9c9c98" stroke-width="2.5"/><circle cx="263" cy="132" r="3" fill="#0b0b0b"/><use href="#heart" x="108" y="54" width="106" height="60"/><path d="M52 32V22H206V32" fill="none" stroke="#0b0b0b" stroke-width="4"/><g fill="#0b0b0b"><rect x="66" y="8" width="52" height="15" rx="3"/><rect x="124" y="12" width="64" height="11" rx="3"/></g><rect x="384" y="138" width="11" height="13" rx="3" fill="#fff" stroke="#0b0b0b" stroke-width="2"/><g><circle cx="92" cy="168" r="24" fill="#0b0b0b"/><circle cx="92" cy="168" r="11" fill="#d0d0cd"/><circle cx="330" cy="168" r="24" fill="#0b0b0b"/><circle cx="330" cy="168" r="11" fill="#d0d0cd"/></g></svg></div></div></section>
+
+<style>
+.lv{display:flex;flex-wrap:wrap;gap:8px 28px;margin:28px 0 18px}.lv>div{display:flex;flex-wrap:wrap;gap:8px}#ci button{border-radius:0}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:2px solid var(--ink)}
+.week>div{border-left:1.5px solid var(--ink);min-height:290px;display:flex;flex-direction:column}.week>div:first-child{border-left:0}
+.week h3{font-size:1rem;padding:10px 12px;border-bottom:1.5px solid var(--ink)}.week .no{background:#ececea;color:#55555a}
+.ses{border:0;border-radius:0;border-bottom:1.5px solid var(--ink);display:block;text-align:left;padding:12px;font-family:"Inter Tight",sans-serif;font-weight:400;line-height:1.35;width:100%}
+.ses b{display:block;font:700 1.7rem/1 "Bodoni Moda",serif}.ses strong{display:block;margin-top:8px;font-size:1.02rem}.ses span{display:block;font-size:.9rem;margin-top:3px}
+.ses.l1{background:#fff}.ses.l2{background:var(--ink);color:#fff}.ses.l3{background:var(--sun)}.ses:hover{background:#d9d9d8;color:#000}
+@media(max-width:900px){.week{grid-template-columns:minmax(0,1fr)}.week>div{border-left:0;min-height:0;display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);border-top:1.5px solid var(--ink)}.week>div:first-child{border-top:0}.week h3{grid-row:1/9;border-bottom:0}.week .ses{grid-column:2;border-left:1.5px solid var(--ink)}.week .ses:last-child{border-bottom:0}.week .no{display:none}}
+</style>
+<section class="band wht" id="treniruotes"><div class="in"><h2 data-en="First we teach you to fall, then to grind">Išmokysim kristi, paskui – slysti</h2>
+<p class="sub" data-en="Club skaters run the sessions. No membership needed: you pay for the session only. Tap a time to sign up.">Treniruotes veda klubo riedutininkai. Nariu būti nereikia: moki tik už treniruotę. Spausk laiką ir registruokis.</p>
+<div class="lv"><div id="ci" role="group" aria-label="Miestas / City"></div><div id="lv" role="group" aria-label="Lygis / Level"></div></div><div class="week" id="week"></div><small style="display:block;margin-top:12px;color:var(--soft)" data-en="Cities, times, trainers and prices are samples.">Miestai, laikai, treneriai ir kainos pavyzdiniai.</small></div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px}
+.ev li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid #5b5b5e}.ev ul{list-style:none;margin:0;padding:0}
+.ev time{font:700 2.6rem/1 "Bodoni Moda",serif}.ev time span{display:block;margin-top:6px}
+.ev li p{color:var(--soft);margin-top:4px}
+.aw{background:#fff;color:#000;display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);align-items:center}
+.aw img{width:100%;height:100%;object-fit:contain;padding:18px 0 18px 14px}.aw>div{padding:22px}.aw dl{margin:16px 0 0}.aw dt{color:#55555a;margin-top:10px}.aw dd{margin:0;font-size:1.35rem;font-weight:750;letter-spacing:-.01em;line-height:1.2}
+@media(max-width:900px){.ev{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band blk" id="renginiai"><div class="in"><h2 data-en="Events worth bringing your skates to">Renginiai, į kuriuos verta atsivežti riedučius</h2>
+<div class="ev"><div><ul id="ev"></ul><small data-en="2027 dates are samples." style="display:block;margin-top:12px;color:var(--soft)">2027 m. datos pavyzdinės.</small></div>
+<div class="aw"><img src="can.jpg" alt="Juoda „Best of ’26“ apdovanojimų skardinė"><div><h3 data-en="VRRA “Best of ’26” winners">VRRA „Best of ’26“ nugalėtojai</h3><dl><dt>Best Grind</dt><dd>Henrikas</dd><dt>Best Transition</dt><dd>Rytis</dd><dt>Most Creative Trick</dt><dd>Rytis</dd><dt>Brutal Bail</dt><dd>Skirmantas</dd></dl></div></div></div></div></section>
+
+<style>
+.shop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:36px}
+.shop article{display:flex;flex-direction:column}.pic{aspect-ratio:1;background:#f1f1ef;display:grid;place-items:center;overflow:hidden}.pic svg{width:86%;height:86%}.pic img{width:100%;height:100%;object-fit:cover}
+.pic.k{background:#000}.shop h3{margin-top:14px;display:flex;justify-content:space-between;gap:10px}
+.sz{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.sz button{min-width:44px;min-height:44px;padding:0 8px;justify-content:center;border-radius:0}
+.shop article>button{margin-top:auto;justify-content:center}
+@media(max-width:820px){.shop{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:440px){.shop{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="merch"><div class="in"><h2 data-en="Merch that isn’t afraid of asphalt">Merch, kuris nebijo asfalto</h2><p data-en="Every purchase turns into camper fuel, park rent and new footage." class="sub">Kiekvienas pirkinys virsta kuru kemperiams, parko nuoma ir naujais kadrais.</p>
+<div class="shop" id="shop"></div><small data-en="Products and prices are samples; the stickers are real club designs." style="display:block;margin-top:18px;color:var(--soft)">Prekės ir kainos pavyzdinės, lipdukai – tikri klubo dizainai.</small></div></section>
+
+<style>
+.join .wolf{background:var(--sun)}.join{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:34px;border:2px solid var(--ink)}
+.join>div{padding:clamp(20px,3vw,38px);display:flex;flex-direction:column;gap:14px;align-items:flex-start}.join>div:first-child{background:var(--ink);color:#fff}
+.join strong{font:700 clamp(3rem,7vw,5.2rem)/.9 "Bodoni Moda",serif;letter-spacing:-.03em}.join ul{margin:0 0 8px;padding-left:18px}.join button{margin-top:auto}.join>div:first-child button{background:var(--sun);color:#000;border-color:var(--sun)}
+@media(max-width:860px){.join{grid-template-columns:minmax(0,1fr)}}
+footer{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px;align-items:end}footer>div:first-child svg{width:min(100%,340px);height:auto;aspect-ratio:936/396;fill:#fff}
+footer .p{display:flex;gap:28px;align-items:center;margin-top:12px}footer .p img{width:88px}
+@media(max-width:760px){footer{grid-template-columns:minmax(0,1fr)}}
+dialog{border:2px solid var(--ink);padding:26px;width:min(460px,calc(100% - 32px));background:#fff;color:#000;max-height:88vh;overflow:auto}dialog::backdrop{background:#000b}
+dialog form{display:grid;gap:12px;margin-top:16px}dialog .acts{margin-top:8px}#tf{display:grid;gap:12px}#tf[hidden]{display:none}
+#cart{margin:0 0 0 auto;height:100dvh;max-height:none;border-width:0 0 0 2px}
+#cl>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #bbb}#cl button{min-width:44px;min-height:44px;padding:0;justify-content:center}
+</style>
+<section class="band wht" id="nariai"><div class="in"><h2 data-en="The club is an association, so it belongs to its members">Klubas yra asociacija, tad priklauso nariams</h2>
+<div class="join"><div><h3 data-en="Club member">Klubo narys</h3><strong>100 €</strong><span class="m" data-en="per year">per metus</span><ul><li data-en="A vote at the general meeting">Balsas visuotiniame susirinkime</li><li data-en="A place on the camper tour">Vieta kemperių ture</li><li data-en="Member price on club merch">Nario kaina klubo merchui</li></ul><button type="button" data-ask="m">.</button></div>
+<div class="wolf"><h3 data-en="Wolf, 10+ years in the club">Vilkas, 10 ir daugiau metų klube</h3><strong>50 €</strong><span class="m" data-en="per year, optional rate">per metus, pasirenkama kaina</span><ul><li data-en="Everything a member gets">Viskas, ką gauna narys</li><li data-en="Choose 50 €, or pay the full 100 € to support the club">Rinkis 50 € arba mokėk visus 100 €, jei nori paremti klubą</li><li data-en="Your years go into the club history">Tavo metai – klubo istorijoje</li></ul><button type="button" data-ask="w">.</button></div>
+<div><h3 data-en="Training only">Tik treniruotės</h3><strong>0 €</strong><span class="m" data-en="membership fee">nario mokesčio</span><ul><li data-en="Pay for the session, nothing else">Moki tik už treniruotę</li><li data-en="No commitment to the club">Jokių įsipareigojimų klubui</li><li data-en="Join later if you like it">Vėliau gali tapti nariu, jei patiks</li></ul><button type="button" data-ask="t">.</button></div></div></div></section>
 </main>
-<script src="config.js?v=17"></script><script src="api.js?v=17"></script>
+<div class="band blk"><footer class="in"><div><svg aria-hidden="true"><use href="#heart"/></svg></div><div><h3>Vilnius Rolling</h3><p data-en="Aggressive inline since 2004. Vilnius, Lithuania." class="sub">Agresyvūs riedučiai nuo 2004. Vilnius, Lietuva.</p></div><div><span data-en="Partners" class="m">Partneriai</span><div class="p"><img src="h2bc.png" alt="H2BC"><img src="kaipkam.png" alt="KAIPKAM Kombucha"></div></div></footer></div>
+
+<dialog id="ask" aria-labelledby="at"><h3 id="at"></h3><form id="af"><div id="tf"><label for="fc"><span data-en="City">Miestas</span><select id="fc"></select></label><label for="ft"><span data-en="Trainer">Treneris</span><select id="ft"></select></label><label for="fs"><span data-en="Session">Treniruotė</span><select id="fs"></select></label></div>
+<label for="an"><span data-en="Name">Vardas</span><input id="an" autocomplete="name" required></label><label for="ac"><span data-en="Email or phone">El. paštas arba telefonas</span><input id="ac" required></label><label for="am"><span data-en="Message">Žinutė</span><textarea id="am" rows="2"></textarea></label><p id="ao" class="m" role="status"></p><div class="acts"><button class="on" data-en="Send">Siųsti</button><button type="button" data-x data-en="Close">Uždaryti</button></div></form></dialog>
+<dialog id="cart" aria-labelledby="ct"><h3 data-en="Cart" id="ct">Krepšelis</h3><div id="cl"></div><p id="cs" style="font-size:1.5rem;font-weight:750;margin-top:18px"></p><p id="co" class="m" role="status"></p><div class="acts"><button data-en="Check out" type="button" id="buy" class="on">Apmokėti</button><button data-en="Back" type="button" data-x>Grįžti</button></div></dialog>
+
 <script>
-const C = window.BALSAVIMAS, $ = id => document.getElementById(id), N = C.nominacijos;
-const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-document.title = `${C.pavadinimas.replace("\n", " ")} | ${C.klubas}`;
-$("foot").textContent = C.klubas;
-$("rail").textContent = C.klubas.replace(/\s/g, ""); $("title").textContent = C.pavadinimas; $("lead").textContent = C.aprasymas;
-$("demo").hidden = !API.demo;
-const DONE = "vr-done3";
-let round = null;
+{
+const $=i=>document.getElementById(i),H=(i,h)=>$(i).innerHTML=h;let G=0;try{G=+localStorage.getItem('vr-lang')||0}catch{}
+const x=a=>Array.isArray(a)?a[G]:a,yt=i=>'https://www.youtube.com/watch?v='+i;
+const press=(el,on)=>{el.classList.toggle('on',on);el.setAttribute('aria-pressed',on)};
 
-for (const n of N) {
-  const f = el("fieldset"), l = el("legend"); l.append(el("span", "cat", `Nominacija ${N.indexOf(n) + 1}/${N.length}`), el("h2", "", n.pavadinimas)); if (n.aprasymas) l.append(el("span", "mute", n.aprasymas)); f.append(l); f.id = "f-" + n.id;
-  const i = el("input", "write"); i.type = "text"; i.name = n.id; i.maxLength = 60; i.placeholder = "Vardas";
-  i.autocomplete = "off"; i.spellcheck = false; i.enterKeyHint = "next"; i.setAttribute("aria-label", `${n.pavadinimas}: laimėtojas`);
-  f.append(i);
-  $("noms").append(f);
-}
-const picks = () => Object.fromEntries([...new FormData($("form"))].map(([k, v]) => [k, v.replace(/\s+/g, " ").trim()]).filter(e => e[1]));
-const say = (t, bad) => { $("status").textContent = t; $("status").className = bad ? "err" : ""; };
-const progress = () => {
-  const p = picks();
-  $("dots").replaceChildren(...N.map(n => el("i", p[n.id] ? "on" : "")));
-  say(`Įrašyta ${Object.keys(p).length} iš ${N.length}`);
-};
-const NS = "http://www.w3.org/2000/svg";
-function sticker() {
-  const s = document.createElementNS(NS, "svg"), add = (t, a, txt) => { const e = document.createElementNS(NS, t);
-    for (const k in a) e.setAttribute(k, a[k]); if (txt) e.textContent = txt; s.append(e); return e; };
-  s.setAttribute("viewBox", "0 0 400 400"); s.setAttribute("class", "sticker"); s.setAttribute("aria-hidden", "true");
-  add("circle", { cx: 200, cy: 200, r: 200, fill: "#fbd748" });
-  add("path", { id: "ring", d: "M200 42a158 158 0 1 1 0 316a158 158 0 1 1 0-316", fill: "none" });
-  const t = add("text", { class: "ring" }), tp = document.createElementNS(NS, "textPath");
-  tp.setAttribute("href", "#ring"); tp.setAttribute("startOffset", "122"); tp.setAttribute("textLength", "748");
-  tp.textContent = C.renginys.toUpperCase(); t.append(tp);
-  [...C.santrumpa].forEach((c, i, a) => { const x = 200 + (i - (a.length - 1) / 2) * 32;
-    add("circle", { cx: x, cy: 58, r: 17 }); add("text", { x, y: 65, class: "l" }, c); });
-  C.pavadinimas.toUpperCase().split("\n").forEach((c, i) => add("text", { x: 200, y: 188 + i * 70, class: "b" }, c));
-  add("text", { x: 200, y: 294, class: "m" }, "BALSAS GAUTAS");
-  return s;
-}
+const Y={
+2004:[['Pradžia','The beginning'],['Nuo šių metų skaičiuojame klubo istoriją.','This is where we start counting the club’s history.']],
+2006:[['Vasaros pabaigos editas','The end-of-summer edit'],['Seniausias rastas klubo filmukas: trys minutės vasaros pabaigos ir rudens pradžios.','The oldest club edit we found: three minutes of late summer and early autumn.'],0,'MZMK7DZtrI4'],
+2008:[['Nauja klubo grafika','New club graphics'],['Širdis iš turėklų gauna judantį ženklą.','The heart made of rails gets a moving logo.'],0,'tbJEaqTcSJA'],
+2009:[['VRSC09','VRSC09'],['Vilnius Real Street Competition: gatvės varžybos ir klubo promo filmukas.','Vilnius Real Street Competition: a street contest with its own club promo.'],'vrsc','stszTDN_jFM'],
+2014:[['Pavasaris Vilniaus spotuose','Spring on Vilnius spots'],['Aštuonios minutės gatvės, filmuotos keisčiausiose miesto vietose.','Eight minutes of street, filmed on the city’s craziest spots.'],0,'EIJ5zCSE55g'],
+2015:[['Uždaras parkas LITEXPO','Indoor park at LITEXPO'],['Klubas išbando naują vidaus parką Vilniuje.','The club tries out a new indoor park in Vilnius.'],'litexpo','g8EQjZN-oWQ'],
+2016:[['Turas per Lietuvą ir varžybos','Lithuania tour and a contest'],['Turas su „Terrasport“ ir „Inline ghetto session“ STILLMANSION parke kartu su „Goodhood“.','A tour with Terrasport, and the Inline ghetto session at STILLMANSION with Goodhood.'],0,'ymT_FRXDd0k'],
+2019:[['Winterclash','Winterclash'],['Nedidelė komanda iš Vilniaus viename didžiausių agresyvių riedučių renginių.','A small Vilnius crew at one of the biggest aggressive inline events.'],0,'DGVtrgK0NpE'],
+2021:[['Naujoji Akmenė','Naujoji Akmenė'],['Vasaros išvyka, vėliau tapusi filmo TRIPRIP dalimi arba bent jo nuotaika.','A summer trip from the same season that TRIPRIP was filmed.'],0,'lch5arEkdWw'],
+2022:[['TRIPRIP','TRIPRIP'],['Penkiolikos minučių filmas apie dvi vasaras Lietuvoje ir Latvijoje.','A fifteen-minute film about two summers in Lithuania and Latvia.'],'triprip','_LSSB30S9Nc'],
+2023:[['LOW POTENTIAL','LOW POTENTIAL'],['Gatvės filmas, nufilmuotas per vieną birželį tarptautiniam video konkursui.','A street film shot in a single June for an international video contest.'],'low','q4egg-vKusY'],
+2024:[['Penkios dienos kelyje','Five days on the road'],['Vasaros kelionė per Lietuvą ir Latviją.','A summer trip through Lithuania and Latvia.'],0,'m3CPXvjQn3s'],
+2025:[['LOOP ir ALNIS Vilniuje','LOOP, and ALNIS in Vilnius'],['Naujas klubo filmas ir svečiai iš Latvijos: ALNIS sustoja Vilniuje.','A new club film, and guests from Latvia: ALNIS stops in Vilnius.'],'loop','9oM9ygtoYv4'],
+2026:[['Barselona ir „Best of ’26“','Barcelona and “Best of ’26”'],['Kovo 1–5 dienomis – Barselona, o metų pabaigoje – VRRA apdovanojimai: 22 balsavusieji, keturios nominacijos.','Barcelona on March 1–5, then the VRRA awards to close the year: 22 voters, four categories.'],'bcn1']};
+Y[2021][1][0]='Išvyka tą pačią vasarą, kai buvo filmuojamas TRIPRIP.';
+const yr=()=>{const y=$('yr').value,d=Y[y];$('big').textContent=y;$('yt').textContent=d?x(d[0]):x(['Šių metų archyvas dar tuščias','This year’s archive is still empty']);$('yp').textContent=d?x(d[1]):x(['Turi nuotrauką, kasetę ar istoriją? Atsiųsk, ir ji atsidurs čia su tavo vardu.','Got a photo, a tape or a story? Send it and it lands here with your name.']);
+H('yi',d&&d[2]?`<img src="${d[2]}.jpg" alt="">`:'<svg aria-hidden="true"><use href="#heart"/></svg>');
+$('yl').hidden=!(d&&d[3]);if(d&&d[3])$('yl').href=yt(d[3]);$('yl').textContent=x(['Žiūrėti filmą','Watch the film']);$('yb').textContent=x(['Turiu kadrų iš šių metų','I have footage from this year']);
+[...$('chips').children].forEach(b=>press(b,b.textContent===y))};
+H('chips',Object.keys(Y).map(y=>`<button type="button">${y}</button>`).join(''));[...$('chips').children].forEach(b=>b.onclick=()=>{$('yr').value=b.textContent;yr()});
+$('yr').addEventListener('input',yr);
 
-function finish(title, text, p, again) {
-  $("loading").hidden = $("form").hidden = true; $("lead").hidden = true; clearInterval(ticking); $("clock").hidden = true; $("title").textContent = title; $("title").className = "";
-  const d = $("done"); d.replaceChildren(...(p ? [sticker()] : []), el("p", "", text)); d.hidden = false;
-  if (p) {
-    const dl = el("dl");
-    for (const n of N) { if (!p[n.id]) continue;
-      const r = el("div"); r.append(el("dt", "", n.pavadinimas), el("dd", "", p[n.id])); dl.append(r); }
-    d.append(dl);
-  }
-  if (again) { const b = el("button", "quiet", again[0]); b.onclick = again[1]; d.append(b); }
-  scrollTo(0, 0); $("title").focus({ preventScroll: true });
-}
-const reload = () => location.reload();
-const thanks = p => finish("Ačiū, balsas gautas", "Tavo balsai:", p,
-  API.demo && ["Balsuoti dar kartą (bandymui)", () => { API.store.del(DONE); reload(); }]);
-const already = () => finish("Iš šio įrenginio jau balsuota", "Vienas įrenginys gali balsuoti vieną kartą.");
-const closed = () => finish("Balsavimas uždarytas", "Balsai šiuo metu nepriimami.", null, ["Patikrinti dar kartą", reload]);
+const F=[['_LSSB30S9Nc','TRIPRIP',2022,'15:22','triprip'],['q4egg-vKusY','LOW POTENTIAL',2023,'5:23','low'],['9oM9ygtoYv4','LOOP | Justas Karčauskas',2025,'2:28','loop'],['m3CPXvjQn3s','Rolik trip',2024,'2:20'],['lch5arEkdWw','Vilniusrolling amigos',2021,'1:34'],['DGVtrgK0NpE','Winterclash 2019',2019,'1:04'],['bA3vLWOZdV0','Apkrova teaser, Terrasport',2016,'1:42'],['ymT_FRXDd0k','Inline ghetto session',2016,'3:08'],['g8EQjZN-oWQ','Vilnius Rolling at LITEXPO',2015,'1:08'],['EIJ5zCSE55g','Spring Vilnius Rolling',2014,'8:18'],['stszTDN_jFM','VRSC09 promo',2009,'1:39'],['MZMK7DZtrI4','End of summer edit',2006,'2:58']];
+const fv=f=>`<a class="fv" href="${yt(f[0])}" target="_blank" rel="noopener" aria-label="${f[1]}, ${f[2]}, YouTube"><img src="${f[4]}.jpg" alt=""><span>${f[2]}<small>${f[3]}</small></span><i></i></a>`;
+H('fg',fv(F[0])+`<div>${fv(F[1])}${fv(F[2])}</div>`);
+H('tapes',F.slice(3).map(f=>`<li><a href="${yt(f[0])}" target="_blank" rel="noopener"><b>${f[1]}</b><span>${f[2]}</span><span>${f[3]}</span></a></li>`).join(''));
 
-let skip = false;
-// "Enter" telefone perkelia į kitą laukelį, o ne siunčia balsą
-$("form").onkeydown = e => {
-  if (e.key !== "Enter" || e.target.type !== "text") return;
-  e.preventDefault(); const all = [...document.querySelectorAll(".write")];
-  (all[all.indexOf(e.target) + 1] || $("send")).focus();
-};
-$("form").oninput = () => { skip = false; $("send").textContent = "Balsuoti"; progress(); };
-$("form").onsubmit = async e => {
-  e.preventDefault();
-  const p = picks(), miss = N.find(n => !p[n.id]);
-  if (miss && skip && Date.now() - skip < 800) return; // netyčinis dvigubas paspaudimas
-  if (miss && !skip) {
-    const none = !Object.keys(p).length;
-    say(none ? "Įrašyk bent vieną" : `Trūksta ${N.filter(n => !p[n.id]).length} iš ${N.length}`, true);
-    if (!none) { skip = Date.now(); $("send").textContent = "Vis tiek balsuoti"; }
-    const f = $("f-" + miss.id); f.querySelector("input").focus({ preventScroll: true }); f.scrollIntoView({ block: "center" });
-    return;
-  }
-  $("send").disabled = true; say("Siunčiama…");
-  try {
-    const r = await API.vote(p);
-    if (r === "closed") return closed();
-    API.store.set(DONE, JSON.stringify({ round, p: r === "ok" ? p : null }));
-    r === "ok" ? thanks(p) : already();
-  } catch { say("Nepavyko išsiųsti. Patikrink ryšį ir bandyk dar kartą.", true); }
-  finally { $("send").disabled = false; }
-};
-// Laikmatis eina pagal serverio laiką, todėl neteisingas telefono laikrodis netrukdo
-let ticking;
-function countdown(s) {
-  clearInterval(ticking);
-  if (!s.closes_at) { $("clock").hidden = true; return; }
-  const end = Date.parse(s.closes_at), skew = Date.parse(s.now) - Date.now();
-  $("until").textContent = s.extra ? `Papildomas laikas! Balsuok iki ${API.when(s.closes_at).split(" ").pop()}` : `Balsuok iki ${API.when(s.closes_at)}`;
-  $("clock").classList.toggle("extra", !!s.extra);
-  const draw = () => {
-    const left = Math.max(0, Math.ceil((end - Date.now() - skew) / 1000));
-    const parts = [[Math.floor(left / 86400), "d."], [Math.floor(left / 3600) % 24, "val."], [Math.floor(left / 60) % 60, "min."], [left % 60, "sek."]];
-    if (!parts[0][0]) parts.shift();
-    $("digits").replaceChildren(...parts.map(([n, u]) => { const d = el("div"); d.append(el("b", "", u === "d." ? n : String(n).padStart(2, "0")), el("span", "", u)); return d; }));
-    if (!left) { clearInterval(ticking); expired(); }
-  };
-  $("clock").hidden = false; ticking = setInterval(draw, 500); draw();
+const S=[['Vilnius',['Startas. Kraunam riedučius, kameras ir per daug maisto.','The start. We load skates, cameras and too much food.']],['Kaunas',['Pirmas parkas ir pirmas kritimas. Statom kemperius nakčiai.','First park, first fall. We park the campers for the night.']],['Klaipėda',['Važinėjam iki saulėlydžio, tada prie jūros.','We skate until sunset, then head to the sea.']],['Šiauliai',['Gatvės diena: ieškom turėklų, kurių dar niekas nelietė.','Street day: hunting for rails nobody has touched yet.']],['Panevėžys',['Paskutinė sesija, bendra vakarienė ir filmuotos medžiagos peržiūra.','Last session, shared dinner and a first look at the footage.']]];let at=0;
+const go=i=>{at=i;$('van').style.left=`calc((100% - clamp(210px,38vw,440px))*${i/(S.length-1)})`;$('stop').textContent=x(S[i][1]);[...$('stops').children].forEach((b,k)=>press(b,k===i))};
+H('stops',S.map(s=>`<button type="button">${s[0]}</button>`).join(''));[...$('stops').children].forEach((b,i)=>b.onclick=()=>go(i));
+
+const D=[['Pirm.','Mon'],['Antr.','Tue'],['Treč.','Wed'],['Ketv.','Thu'],['Penkt.','Fri'],['Šešt.','Sat'],['Sekm.','Sun']];
+const LV=[['Visi lygiai','All levels'],['Pradedantys','Beginners'],['Pažengę','Advanced'],['Vaikai','Kids']],CT=['Vilnius','Kaunas','Klaipėda'];
+const TR=[[['Treneris A','Trainer A'],[0]],[['Treneris B','Trainer B'],[0,1]],[['Treneris C','Trainer C'],[1]],[['Treneris D','Trainer D'],[2]]];
+const TP=[['Stovėsena, stabdymas ir saugus kritimas','Stance, stopping and safe falling'],['Grindai ant boxo ir railo','Grinds on box and rail'],['Žaidimai ant ratukų, 7–12 metų','Games on wheels, ages 7–12'],['Pirma rampa: pumpavimas ir dropas','First ramp: pumping and dropping in'],['Transition: quarteriai, gapai, stallai','Transition: quarters, gaps, stalls'],['Gatvė: turėklai ir laiptai','Street: rails and stairs']];
+// miestas, diena, laikas, lygis, tema, treneris, kaina
+const W=[[0,1,'18:30',1,0,0,15],[0,1,'20:00',2,1,1,15],[0,3,'19:00',2,4,1,15],[0,5,'11:00',3,2,0,12],[0,6,'12:00',1,3,0,15],[0,6,'14:00',2,5,1,15],[1,2,'18:30',1,0,2,15],[1,4,'19:00',2,1,2,15],[1,5,'12:00',3,2,1,12],[1,6,'13:00',1,3,2,15],[2,2,'18:00',1,0,3,15],[2,5,'11:00',3,2,3,12],[2,5,'13:00',2,4,3,15]];
+let c=0,l=0;
+const week=()=>{H('ci',CT.map((n,i)=>`<button type="button" data-c="${i}">${n}</button>`).join(''));H('lv',LV.map((n,i)=>`<button type="button" data-v="${i}">${x(n)}</button>`).join(''));
+[...$('ci').children].forEach((b,i)=>press(b,i===c));[...$('lv').children].forEach((b,i)=>press(b,i===l));
+H('week',D.map((d,k)=>{const s=W.map((w,i)=>[w,i]).filter(([w])=>w[0]===c&&w[1]===k&&(!l||w[3]===l));return`<div class="${s.length?'':'no'}"><h3>${x(d)}</h3>${s.map(([w,i])=>`<button type="button" class="ses l${w[3]}" data-s="${i}"><b>${w[2]}</b><strong>${x(LV[w[3]])}</strong><span>${x(TP[w[4]])}</span><span>${x(TR[w[5]][0])}, ${w[6]} €</span></button>`).join('')}</div>`}).join(''))};
+
+const any=['Bet kuris treneris','Any trainer'];
+const opt=(id,a,v)=>{H(id,a.map(([k,n])=>`<option value="${k}">${n}</option>`).join(''));if(a.some(o=>String(o[0])===String(v)))$(id).value=v};
+const ses=v=>{const cc=+$('fc').value,tt=$('ft').value;opt('fs',W.map((w,i)=>[i,w]).filter(([,w])=>w[0]===cc&&(tt===''||w[5]===+tt)).map(([i,w])=>[i,`${x(D[w[1]])} ${w[2]}, ${x(LV[w[3]])}, ${w[6]} €`]),v)};
+const trn=v=>opt('ft',[['',x(any)],...TR.map((q,i)=>[i,q]).filter(([,q])=>q[1].includes(+$('fc').value)).map(([i,q])=>[i,x(q[0])])],v);
+$('fc').onchange=()=>{trn('');ses()};$('ft').onchange=()=>ses();
+const form=()=>{const a=$('fc').value,b=$('ft').value,d=$('fs').value;opt('fc',CT.map((n,i)=>[i,n]),a);trn(b);ses(d)};
+const TT={t:['Registracija į treniruotę','Sign up for training'],m:['Noriu tapti nariu, 100 € per metus','I want to join, 100 € a year'],w:['Vilko narystė, 50 € per metus','Wolf membership, 50 € a year'],y:['Mano kadrai klubo archyvui','My footage for the club archive']};let kind='t';
+const ask=(k,s)=>{kind=k;$('at').textContent=x(TT[k])+(k==='y'?`, ${$('yr').value}`:'');$('tf').hidden=k!=='t';$('ao').textContent='';if(k==='t'){const w=W[s];$('fc').value=w?w[0]:c;trn(w?w[5]:'');ses(s)}$('ask').showModal()};
+$('yb').onclick=()=>ask('y');
+$('af').onsubmit=e=>{e.preventDefault();const s=kind==='t'?`${CT[$('fc').value]}, ${$('ft').selectedOptions[0].text}, ${$('fs').selectedOptions[0]?.text||''}. `:'';$('ao').textContent=s+x(['Tai demo: niekas neišsiųsta. Tikroje svetainėje registracija pasiektų klubą.','This is a demo: nothing was sent. On the real site this would reach the club.']);['an','ac','am'].forEach(i=>$(i).value='')};
+
+const E=[['2027-01-23',['Žiemos session','Winter session'],['Uždaras parkas, muzika ir atviras railas visiems lygiams.','Indoor park, music and an open rail for every level.']],['2027-02-20',['Visuotinis narių susirinkimas','General meeting'],['Metų planai, biudžetas ir kemperių turo maršrutas.','Plans for the year, the budget and the camper route.']],['2027-04-17',['Filmų vakaras','Film night'],['Naujausi klubo kadrai dideliame ekrane.','The latest club footage on a big screen.']],['2027-07-10',['Kemperių turas','Camper tour'],['Savaitė per Lietuvos parkus ir spotus.','A week across Lithuania’s parks and spots.']],['2027-12-28',['VRRA „Best of ’27“','VRRA “Best of ’27”'],['Session, balsavimas telefonu ir skardinės nugalėtojams.','A session, phone voting and cans for the winners.']]];
+const ev=()=>H('ev',E.map(e=>{const d=new Date(e[0]+'T12:00');return`<li><time datetime="${e[0]}">${d.getDate()}<span class="m">${d.toLocaleDateString(x(['lt-LT','en-GB']),{month:'long'})}</span></time><div><h3>${x(e[1])}</h3><p>${x(e[2])}</p></div></li>`}).join(''));
+
+const heart=(x,y,w,c)=>`<use href="#heart" x="${x}" y="${y}" width="${w}" height="${w*.424}" fill="${c}"/>`;
+const vert=(x,c,s)=>`<text transform="translate(${x} 256) rotate(-90)" font-family="JetBrains Mono" font-weight="800" font-size="${s}" fill="${c}">VILNIUSROLLING</text>`;
+const tee=(c,s,p)=>`<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M105 38Q150 66 195 38L236 54 286 112 247 144 226 122 230 272Q150 282 70 272L74 122 53 144 14 112 64 54Z" fill="${c}"/><path d="M226 122 230 272Q210 275 190 277 214 190 206 84ZM74 122 70 272 86 274Q92 190 92 92Z" fill="${s}"/><path d="M105 38Q150 66 195 38L188 34Q150 56 112 34Z" fill="${s}"/>${p}</svg>`;
+const hood=(c,s,p)=>`<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M98 64 66 76Q42 86 36 118L16 250 56 260 74 164 72 276H228L226 164 244 260 284 250 264 118Q258 86 234 76L202 64Z" fill="${c}"/><path d="M96 70Q88 16 150 12 212 16 204 70 150 108 96 70Z" fill="${c}"/><path d="M114 66Q112 32 150 30 188 32 186 66 150 90 114 66Z" fill="${s}"/><path d="M226 164 228 276H200Q220 220 214 110ZM74 164 72 276H84Q90 200 86 110Z" fill="${s}"/><path d="M108 206H192L212 256H88Z" fill="none" stroke="${s}" stroke-width="4"/><path d="M134 82V128M166 82V120" stroke="#eee" stroke-width="3.5" stroke-linecap="round"/>${p}</svg>`;
+const bean=`<svg viewBox="0 0 300 300" aria-hidden="true"><path d="M56 196Q54 62 150 58 246 62 244 196Z" fill="#141414"/><path d="M88 190Q88 100 128 62M122 190Q120 110 142 60M178 190Q180 110 158 60M212 190Q212 100 172 62" fill="none" stroke="#3a3a3a" stroke-width="3"/><rect x="44" y="180" width="212" height="66" rx="14" fill="#242424"/><rect x="112" y="194" width="76" height="40" fill="#fbd748"/>${heart(120,200,60,'#000')}</svg>`;
+const Z=['S','M','L','XL'];
+const P=[[['Marškinėliai „Širdis“','“Heart” T-shirt'],28,tee('#141414','#000',heart(96,116,108,'#fff')),Z],[['Marškinėliai „Plakatas“','“Poster” T-shirt'],28,tee('#e2e2df','#bdbdb9',vert(166,'#0b0b0b',18.5)),Z],[['Džemperis su gobtuvu','Hoodie'],55,hood('#1b1b1b','#050505',heart(106,140,88,'#fbd748')),Z],[['Kepurė','Beanie'],18,bean,0],[['Lipdukų rinkinys','Sticker pack'],6,'<img src="stickers.jpg" alt="Vilnius Rolling lipdukai / stickers">',0,1],[['Plakatas BCN ’26','BCN ’26 poster'],15,'<img src="bcn1.jpg" alt="BCN ’26">',0]];
+const AD=['Į krepšelį','Add to cart'],zs={};
+const shop=()=>H('shop',P.map((p,i)=>`<article><div class="pic${p[4]?' k':''}">${p[2]}</div><h3><span>${x(p[0])}</span><span>${p[1]} €</span></h3><div class="sz">${p[3]?p[3].map(z=>`<button type="button" data-p="${i}" data-z="${z}" aria-pressed="${z===(zs[i]||'M')}" class="${z===(zs[i]||'M')?'on':''}">${z}</button>`).join(''):''}</div><button type="button" data-add="${i}">${x(AD)}</button></article>`).join(''));
+let C={};try{C=JSON.parse(localStorage.getItem('vr-cart'))||{}}catch{}
+const cart=()=>{const k=Object.keys(C).filter(q=>P[q.split('|')[0]]&&C[q]>0);const n=k.reduce((a,q)=>a+C[q],0);$('cartb').textContent=x(['Krepšelis','Cart'])+' '+n;
+H('cl',k.map(q=>{const[i,s]=q.split('|'),z=Z.includes(s)?s:'',key=i+'|'+z;return`<div><span>${x(P[i][0])}${z?', '+z:''}<br><span class="m">${+C[q]} ${x(['vnt.','pcs'])}, ${P[i][1]*C[q]} €</span></span><button type="button" data-q="-1" data-k="${key}" aria-label="−1">−</button><button type="button" data-q="1" data-k="${key}" aria-label="+1">+</button></div>`}).join('')||`<p style="padding:20px 0">${x(['Krepšelis tuščias. Lipdukai nori namų.','Your cart is empty. The stickers need a home.'])}</p>`);
+$('cs').textContent=n?`${x(['Iš viso','Total'])} ${k.reduce((a,q)=>a+C[q]*P[q.split('|')[0]][1],0)} €`:'';$('buy').hidden=!n;$('co').textContent='';try{localStorage.setItem('vr-cart',JSON.stringify(C))}catch{}};
+const add=(k,n)=>{C[k]=(C[k]||0)+n;if(C[k]<1)delete C[k];cart()};
+$('cartb').onclick=()=>$('cart').showModal();$('buy').onclick=()=>$('co').textContent=x(['Tai demo: mokėjimas neprijungtas, niekas neužsakyta.','This is a demo: payment is not connected and nothing was ordered.']);
+
+const st=[...document.querySelectorAll('[data-en]')].map(e=>[e,[e.textContent,e.dataset.en]]),JB={m:['Tapti nariu','Become a member'],w:['Aš vilkas','I’m a wolf'],t:['Rinktis treniruotę','Choose a session']};
+const lang=g=>{G=g;try{localStorage.setItem('vr-lang',g)}catch{}document.documentElement.lang=x(['lt','en']);st.forEach(([e,a])=>e.textContent=x(a));document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===G));document.querySelectorAll('[data-ask]').forEach(b=>b.textContent=x(JB[b.dataset.ask]));yr();go(at);week();form();ev();shop();cart()};
+lang(G);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.l)lang(+d.l);if(d.ask)ask(d.ask);if(d.s)ask('t',+d.s);if('x'in d)b.closest('dialog').close();if(d.q)add(d.k,+d.q);
+if(d.c){c=+d.c;week();$('ci').children[c].focus()}if(d.v){l=+d.v;week();$('lv').children[l].focus()}
+if(d.z){zs[d.p]=d.z;[...b.parentNode.children].forEach(q=>press(q,q===b))}
+if(d.add){add(d.add+'|'+(P[d.add][3]?zs[d.add]||'M':''),1);b.textContent=x(['Pridėta','Added']);setTimeout(()=>b.textContent=x(AD),1200)}});
 }
-async function expired() { // terminas galėjo būti pratęstas, todėl pasitikslinama
-  try { const s = await API.state(); if (s.open) return countdown(s); } catch {}
-  if (!$("form").hidden) closed();
-}
-(async () => {
-  let d = null; try { d = JSON.parse(API.store.get(DONE)); } catch {}
-  const voted = () => d.p ? thanks(d.p) : already();
-  try {
-    const s = await API.state(); round = s.round;
-    if (d && d.round === round) return voted();
-    if (!s.open) return closed();
-    $("loading").hidden = true; $("form").hidden = false; progress(); countdown(s);
-  } catch { if (d) return voted(); finish("Nepavyko prisijungti", "Patikrink interneto ryšį ir bandyk dar kartą.", null, ["Bandyti dar kartą", reload]); }
-})();
 </script>
+
 </body>
 </html>

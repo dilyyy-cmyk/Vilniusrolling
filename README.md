@@ -1,6 +1,7 @@
 # Vilnius Rolling balsavimas
 
-- `/` – balsavimas be prisijungimo
+- `/` – klubo svetainės demo (statinis puslapis)
+- `/balsavimas/` – VRRA balsavimas be prisijungimo
 - `/rezultatai/` – gyva balsų lentelė su kopijavimo mygtuku (reikia rakto)
 
 Kol `config.js` neįrašyti Supabase duomenys, veikia bandomasis režimas: balsai lieka tik jūsų naršyklėje.
