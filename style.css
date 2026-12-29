@@ -12,9 +12,6 @@ h1.hero{font-size:min(29vw,13rem);line-height:.86;white-space:pre-line;text-tran
 h2{font:400 1.5rem/1.25 Mono,monospace;text-wrap:balance}
 .mute{color:var(--mute)}
 .cat{display:block;color:var(--mute);font-size:.875rem;text-transform:uppercase;margin-bottom:.35rem}
-.brand{display:flex;align-items:center;gap:.8rem;line-height:1.25;font-size:.9rem;text-transform:uppercase}
-.lra{display:flex;flex:none}
-.lra b{display:grid;place-items:center;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--ink);color:#000;margin-right:-2px;font-weight:700;font-size:1rem}
 main{max-width:40rem;margin:auto;padding:1.4rem 1.1rem 8rem}
 header{margin-bottom:2.6rem}header h1{margin-top:1.4rem}header .mute{margin-top:1.2rem}
 .demo{background:#dcdcdc;color:#000;padding:.5rem 1rem;text-align:center;font-size:.875rem}
@@ -45,7 +42,7 @@ footer{display:flex;align-items:center;gap:1rem;margin-top:3rem;text-transform:u
 input[type=password]{font:inherit;width:100%;padding:.8rem 1rem;border-radius:0;border:1px solid var(--ink);background:#000;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
 button{line-height:1.2}legend .mute{display:block;margin-top:.3rem}
-.logo{display:block;width:clamp(10rem,46vw,15rem);height:auto;margin:.4rem 0 1.4rem}.live .logo{width:clamp(9rem,16vw,14rem)}
+.logo{display:block;width:min(100%,20rem);height:auto;margin:.6rem auto 2rem}.live .logo{width:min(100%,17rem);margin:.4rem 0 1.6rem}
 .write{clear:both;display:block;width:100%;font:600 1.25rem Mono,monospace;padding:.85rem .9rem;min-height:56px;border:1px solid #8a8a8a;border-radius:0;background:#000;color:var(--ink);scroll-margin:9rem}
 .write::placeholder{color:#8f8f8f;font-weight:400}
 .write:not(:placeholder-shown){background:var(--sun);border-color:var(--sun);color:#000}
@@ -56,8 +53,6 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:1.0625rem
 th{text-align:left;font-weight:400;color:var(--mute);font-size:.875rem;text-transform:uppercase;border-bottom:1px solid var(--ink)}
 th,td{padding:.7rem 1rem .7rem 0;vertical-align:top;overflow-wrap:anywhere}td{border-bottom:1px solid var(--line)}
 td.win{font-weight:700}.id{width:6.2rem;padding-right:0}td.id{color:var(--mute)}.first td{border-top:1px solid var(--ink)}#empty{padding:1.2rem 0}
-/* Plačiame ekrane logotipas stovi šalia vertikalaus klubo pavadinimo */
-@media(min-width:1280px){body:not(.live) .logo{--r:calc((100vh - 110px) / 8.45);position:fixed;top:20px;right:calc(2vw + var(--r) + 1.5rem);width:min(15rem,calc(48vw - 20rem - var(--r) - 3rem));margin:0}}
 .acts{display:flex;flex-wrap:wrap;gap:.8rem}button.danger{border-color:var(--bad);color:var(--bad)}button.danger:hover{background:var(--bad);border-color:var(--bad);color:#000}
 dialog{max-width:32rem;width:calc(100% - 2.2rem);background:#000;color:var(--ink);border:1px solid var(--ink);padding:1.6rem}dialog::backdrop{background:rgb(0 0 0/.75)}
 dialog[open]{display:grid;gap:1.1rem}#derr:empty{display:none}

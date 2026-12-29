@@ -8,23 +8,23 @@
 <meta property="og:url" content="https://vilniusrolling.lt/rezultatai/">
 <meta property="og:title" content="Rezultatai | Vilnius Rolling">
 <meta property="og:description" content="Vilniusrolling riedučių apdovanojimai.">
-<meta property="og:image" content="https://vilniusrolling.lt/perziura.png">
+<meta property="og:image" content="https://vilniusrolling.lt/perziura-vrra.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Vilnius Rolling logotipas">
+<meta property="og:image:alt" content="VRRA logotipas">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=13">
+<link rel="icon" href="../favicon.png"><link rel="stylesheet" href="../style.css?v=14">
 </head>
 <body class="live">
 <p class="demo" id="demo" hidden>Bandomasis režimas: rodomi tik šios naršyklės balsai.</p>
 <main>
   <section id="login" hidden>
-    <header><img class="logo" src="../zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="VRRA"><b>V</b><b>R</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1></header>
+    <header><img class="logo" src="../vrra.svg" alt="VRRA. Vilniusrolling riedučių apdovanojimai" width="936" height="636"><h1>Rezultatai</h1></header>
     <form id="form"><label for="key">Rezultatų raktas</label>
       <input id="key" type="password" autocomplete="current-password" required>
       <p class="err" id="lerr" role="alert"></p><button>Rodyti rezultatus</button></form>
   </section>
   <section id="view" hidden>
-    <div class="top"><div><img class="logo" src="../zenklas.png" alt="Vilnius Rolling" width="480" height="226"><div class="brand"><p class="lra" aria-label="VRRA"><b>V</b><b>R</b><b>R</b><b>A</b></p><p data-club></p></div><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
+    <div class="top"><div><img class="logo" src="../vrra.svg" alt="VRRA. Vilniusrolling riedučių apdovanojimai" width="936" height="636"><h1>Rezultatai</h1><p id="state" class="mute"></p></div>
       <div><p class="total" id="total">0</p><p class="mute">balsavo</p></div></div>
     <div class="copybar"><button id="copy">Kopijuoti lentelę</button><p id="copied" role="status"></p></div>
     <table><thead><tr><th>Nominacija</th><th>Laimėtojas</th><th class="id">ID</th></tr></thead><tbody id="rows"></tbody></table>
@@ -38,12 +38,11 @@
     <div class="acts"><button id="no" autofocus>Atšaukti</button><button class="quiet danger" id="yes">Taip, ištrinti</button></div>
   </dialog>
 </main>
-<script src="../config.js?v=13"></script><script src="../api.js?v=13"></script>
+<script src="../config.js?v=14"></script><script src="../api.js?v=14"></script>
 <script>
 const C = window.BALSAVIMAS, $ = id => document.getElementById(id);
 const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
 document.title = `Rezultatai | ${C.klubas}`;
-document.querySelectorAll("[data-club]").forEach(e => e.textContent = C.renginys);
 $("demo").hidden = !API.demo;
 const ses = { get() { try { return sessionStorage.getItem("vr-key"); } catch { return null; } },
   set(v) { try { v ? sessionStorage.setItem("vr-key", v) : sessionStorage.removeItem("vr-key"); } catch {} } };
