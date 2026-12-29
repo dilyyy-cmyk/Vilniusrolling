@@ -52,7 +52,7 @@ input,textarea,select{font:16px "JetBrains Mono",monospace;width:100%;padding:12
 <p class="demo m" data-lt="Būsimos klubo svetainės demo: dalis kainų, laikų ir datų pavyzdinės, formos dar nieko nesiunčia.">Demo of the future club site: some prices, times and dates are samples, and forms don’t send anything yet.</p>
 <header class="top"><a href="#top" aria-label="Vilnius Rolling, back to top"><svg><use href="#heart"/></svg></a>
 <nav aria-label="Main menu"><a data-lt="Istorija" href="#istorija">History</a><a data-lt="Filmai" href="#filmai">Films</a><a data-lt="Kemperiai" href="#kemperiai">Campers</a><a data-lt="Treniruotės" href="#treniruotes">Training</a><a data-lt="Renginiai" href="#renginiai">Events</a><a data-lt="Merch" href="#merch">Merch</a><a data-lt="Nariai" href="#nariai">Members</a></nav>
-<div class="lang" role="group" aria-label="Kalba / Language"><button type="button" data-l="1">EN</button><button type="button" data-l="0">LT</button></div><button id="cartb" type="button"></button></header>
+<div class="lang" role="group" aria-label="Kalba / Language"><button type="button" data-l="1">EN</button><button type="button" data-l="0">LT</button></div><button id="cartb" type="button"></button><button id="mb" type="button" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false"><svg width="18" height="14" aria-hidden="true"><path d="M0 1.5H18M0 7H18M0 12.5H18" stroke="currentColor" stroke-width="2.6"/></svg><span data-lt="Meniu">Menu</span></button></header>
 <main id="top">
 <section class="hero"><div><svg fill="#0b0b0b" aria-hidden="true"><use href="#heart"/></svg>
 <div><h1 data-lt="Lietuvos agresyvių riedučių klubas nuo 2004">Lithuania’s aggressive inline club since 2004</h1>
@@ -166,6 +166,23 @@ dialog form{display:grid;gap:12px;margin-top:16px}dialog .acts{margin-top:8px}#t
 </main>
 <div class="band blk"><footer class="in"><div><svg aria-hidden="true"><use href="#heart"/></svg></div><div><h3>Vilnius Rolling</h3><p data-lt="Agresyvūs riedučiai nuo 2004. Vilnius, Lietuva." class="sub">Aggressive inline since 2004. Vilnius, Lithuania.</p></div><div><span data-lt="Partneriai" class="m">Partners</span><div class="p"><img src="h2bc.png" alt="H2BC"><img src="kaipkam.png" alt="KAIPKAM Kombucha"></div></div></footer></div>
 
+<style>
+#mb{display:none;gap:9px;background:none;color:#fff;border-color:#fff}
+#menu{margin:auto 0 0;width:100%;max-width:none;max-height:94dvh;border:0;border-radius:22px 22px 0 0;background:var(--ink);color:#fff;padding:0 20px calc(18px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain;transform:translateY(var(--dy,0));transition:transform .34s cubic-bezier(.2,.8,.2,1),overlay .34s allow-discrete,display .34s allow-discrete}
+#menu:not([open]){transform:translateY(100%)}@starting-style{#menu[open]{transform:translateY(100%)}}#menu.drag{transition:none}
+#menu::backdrop{background:#000b}
+.grab{display:grid;place-items:center;height:30px;margin:0 -20px;touch-action:none}.grab::before{content:"";width:46px;height:5px;border-radius:9px;background:#6b6b70}
+#menu nav{display:grid}#menu nav a{display:flex;align-items:center;justify-content:space-between;min-height:min(58px,8.4dvh);border-bottom:1px solid #37373b;font-size:clamp(1.45rem,4dvh,1.9rem);font-weight:750;letter-spacing:-.02em;line-height:1;text-decoration:none}
+#menu nav a::after{content:"";width:10px;height:10px;border:solid #8b8b90;border-width:2.5px 2.5px 0 0;transform:rotate(45deg);margin-right:4px}
+#menu nav a:active{background:#232326}#menu nav [aria-current]{color:var(--sun)}#menu nav [aria-current]::after{border:0;border-radius:50%;background:var(--sun);transform:none}
+.mq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}.mq button{min-height:54px;justify-content:center;padding:0 10px}
+.mq .go{grid-column:1/-1;background:var(--sun);color:#000;border-color:var(--sun)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #6b6b70;border-radius:99px;padding:3px}.seg button{border:0;min-height:46px;padding:0}.seg [aria-pressed=true]{background:#fff;color:#000}
+@media(max-width:760px){.top nav,.top .lang{display:none}#mb{display:inline-flex}.top{justify-content:flex-end;gap:10px}.top>a{margin-right:auto}.top>a svg{width:62px}.top button{min-height:44px;padding:0 15px}}
+@media(min-width:761px){#menu{display:none}}
+</style>
+<dialog id="menu" aria-label="Menu"><div class="grab" id="grab"></div><nav><a href="#istorija" data-lt="Istorija">History</a><a href="#filmai" data-lt="Filmai">Films</a><a href="#kemperiai" data-lt="Kemperiai">Campers</a><a href="#treniruotes" data-lt="Treniruotės">Training</a><a href="#renginiai" data-lt="Renginiai">Events</a><a href="#merch" data-lt="Merch">Merch</a><a href="#nariai" data-lt="Nariai">Members</a></nav>
+<div class="mq"><button type="button" class="go" id="mgo" data-lt="Registruotis į treniruotę">Sign up for training</button><div class="seg" role="group" aria-label="Kalba / Language"><button type="button" data-l="1">EN</button><button type="button" data-l="0">LT</button></div><button type="button" data-x data-lt="Uždaryti">Close</button></div></dialog>
 <dialog id="ask" aria-labelledby="at"><h3 id="at"></h3><form id="af"><div id="tf"><label for="fc"><span data-lt="Miestas">City</span><select id="fc"></select></label><label for="ft"><span data-lt="Treneris">Trainer</span><select id="ft"></select></label><label for="fs"><span data-lt="Treniruotė">Session</span><select id="fs"></select></label></div>
 <label for="an"><span data-lt="Vardas">Name</span><input id="an" autocomplete="name" required></label><label for="ac"><span data-lt="El. paštas arba telefonas">Email or phone</span><input id="ac" required></label><label for="am"><span data-lt="Žinutė">Message</span><textarea id="am" rows="2"></textarea></label><p id="ao" class="m" role="status"></p><div class="acts"><button class="on" data-lt="Siųsti">Send</button><button type="button" data-x data-lt="Uždaryti">Close</button></div></form></dialog>
 <dialog id="cart" aria-labelledby="ct"><h3 data-lt="Krepšelis" id="ct">Cart</h3><div id="cl"></div><p id="cs" style="font-size:1.5rem;font-weight:750;margin-top:18px"></p><p id="co" class="m" role="status"></p><div class="acts"><button data-lt="Apmokėti" type="button" id="buy" class="on">Check out</button><button data-lt="Grįžti" type="button" data-x>Back</button></div></dialog>
@@ -252,6 +269,16 @@ $('cartb').onclick=()=>$('cart').showModal();$('buy').onclick=()=>$('co').textCo
 const st=[...document.querySelectorAll('[data-lt]')].map(e=>[e,[e.dataset.lt,e.textContent]]),JB={m:['Tapti nariu','Become a member'],w:['Aš vilkas','I’m a wolf'],t:['Rinktis treniruotę','Choose a session']};
 const lang=g=>{G=g;document.documentElement.lang=x(['lt','en']);document.title=x(['Vilnius Rolling | Agresyvių riedučių klubas','Vilnius Rolling | Aggressive inline club']);st.forEach(([e,a])=>e.textContent=x(a));document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===G));document.querySelectorAll('[data-ask]').forEach(b=>b.textContent=x(JB[b.dataset.ask]));yr();go(at);week();form();ev();shop();cart()};
 lang(G);
+const M=$('menu'),shut=()=>M.open&&M.close();
+$('mb').onclick=()=>{let cur='';document.querySelectorAll('main section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});
+M.querySelectorAll('nav a').forEach(a=>a.hash==='#'+cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+M.style.removeProperty('--dy');M.showModal();$('mb').setAttribute('aria-expanded','true');document.documentElement.style.overflow='hidden'};
+M.addEventListener('close',()=>{$('mb').setAttribute('aria-expanded','false');document.documentElement.style.overflow=''});
+M.addEventListener('click',e=>{if(e.target===M&&e.clientY<M.getBoundingClientRect().top)return shut();const a=e.target.closest('nav a');if(a){e.preventDefault();shut();document.documentElement.style.overflow='';history.replaceState(null,'',a.hash);document.querySelector(a.hash).scrollIntoView()}});
+$('mgo').onclick=()=>{shut();ask('t')};
+matchMedia('(min-width:761px)').addEventListener('change',e=>e.matches&&shut());
+{let y0=null,dy=0;const end=()=>{if(y0===null)return;y0=null;M.classList.remove('drag');if(dy>80)shut();M.style.removeProperty('--dy');dy=0};
+$('grab').onpointerdown=e=>{y0=e.clientY;$('grab').setPointerCapture(e.pointerId);M.classList.add('drag')};$('grab').onpointermove=e=>{if(y0!==null){dy=Math.max(0,e.clientY-y0);M.style.setProperty('--dy',dy+'px')}};$('grab').onpointerup=$('grab').onpointercancel=end}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
 if(d.l){lang(+d.l);try{localStorage.setItem('vr-lang2',d.l)}catch{}}if(d.ask)ask(d.ask);if(d.s)ask('t',+d.s);if('x'in d)b.closest('dialog').close();if(d.q)add(d.k,+d.q);
 if(d.c){c=+d.c;week();$('ci').children[c].focus()}if(d.v){l=+d.v;week();$('lv').children[l].focus()}
